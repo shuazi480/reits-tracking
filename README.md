@@ -18,8 +18,9 @@
 3. 更新 `data.json`：
    - `weekly` 数组头部新增本期记录：`{date, period, summary, highlights:[{date, tag, text, url, source}]}`；
    - 更新 `public_reits` / `private_reits` / `watchlist` / `valuation_compare` 中变化字段；
-   - 更新 `meta.updated_at` / `meta.data_asof` / `meta.issue`。
-   - 估值倍数只能取自招募书/评估报告原文；推算值必须标注「测算」。
+   - 更新 `meta.updated_at` / `meta.data_asof` / `meta.issue`；
+   - **同步更新顶部看板字段**：`meta.summary`（一段「总结：…」导语，含单数/状态分布/倍数区间与中位数/本周焦点）、`stats`（KPI 大数字：单数、规模、EV/EBITDA 与募集/估值的中位数及区间）、`charts`（图表数值：`public_valuation` 评估值 vs 募集、`private_size` 机构间发行规模、`multiples` EV/EBITDA 与溢价、`distribution` 分派率）；
+   - 估值倍数只能取自招募书/评估报告原文；推算值必须标注「测算」。EV/EBITDA = 评估值 ÷ 预测年度 EBITDA（招募书现金流测算表）；扩募无 EBITDA 时可用 Cap Rate 倒算 NOI 口径并注明。
 4. `git add -A && git commit && git push`，GitHub Pages 自动发布（约 1 分钟生效）。
 5. 将本期摘要（3–5 条要点 + 看板链接）发送到飞书「用户 45ce」会话。
 
