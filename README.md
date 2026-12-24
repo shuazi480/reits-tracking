@@ -23,6 +23,7 @@
    - 估值倍数只能取自招募书/评估报告原文；推算值必须标注「测算」。EV/EBITDA = 评估值 ÷ 预测年度 EBITDA（招募书现金流测算表）；扩募无 EBITDA 时可用 Cap Rate 倒算 NOI 口径并注明。
    - **每 MW 估值** = 评估值 ÷ 设计 IT 负载（MW）。IT 负载取招募书「机柜总功率 / 机柜电力设计容量」（kW÷1000），非含 PUE 的总用电。`charts.per_mw` 每项含 `{label, sub, value_wan(万元/MW), mw, valuation_yi}`，`valuation_compare` 加 `per_mw` 列，`public_reits.assets` 补机柜数与 MW。注意包电（润泽）vs 不包电（万国）口径差异，须在图注/总结标明。
    - **机构间 REITs（持有型不动产 ABS）估值与倍数**：资产估值在《计划说明书》/《招募说明书》披露（如世纪乌兰扩募估值 23.41 亿、首发拟发 27.18 亿）；NOI/EBITDA、可供分配现金流、分派率在《评级报告》《现金流测算报告》披露，可据此推算 EV/EBITDA。**不可断言「未公开披露」**。注意：上交所债券平台可查询公告接口 `BS_ZQ_GGLL` 不索引 ABS 披露文件（只收录国债/公司债等），ABS 计划说明书/评级报告需直接查 PDF 原文；访问受限时具体倍数标「待提取」，不得编造。`private_reits.valuation` 填已核实估值，其余标「见计划说明书」。
+   - **页面版本号**：`index.html` 的 `PAGE_BUILD` 与 `data.json` 的 `meta.page_build` 必须同步（当前 `"2"`）。凡改动页面结构/总结模板，两处同时递增；页面检测到不一致会自动带 `?v=` 刷新，防止微信/浏览器旧缓存 HTML 配新数据时显示 `{premium}` 等模板占位符。仅更新数据不改页面结构时无需动版本号。
 4. `git add -A && git commit && git push`，GitHub Pages 自动发布（约 1 分钟生效）。
 5. 将本期摘要（3–5 条要点 + 看板链接）发送到飞书「用户 45ce」会话。
 

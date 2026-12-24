@@ -141,6 +141,7 @@ footer{margin-top:28px;font-size:12px;color:var(--sub);border-top:1px solid var(
   <footer id="footer"></footer>
 </div>
 <script>
+var PAGE_BUILD='2'; // 与 data.json meta.page_build 同步；不一致时自动刷新，防旧缓存页显示占位符
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function link(url,label){return url?'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label||'原文')+'</a>':'';}
 function statusBadge(text,level){
@@ -369,7 +370,11 @@ function render(d){
   document.getElementById('app').innerHTML=html;
   document.getElementById('footer').innerHTML=esc(d.meta.methodology)+'<br>本页每周自动更新，数据以发改委、沪深交易所官方披露为准；新闻信息已标注来源并交叉核验。';
 }
-fetch('data.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(render).catch(function(e){
+fetch('data.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(d){
+  var b=d.meta&&d.meta.page_build;
+  if(b&&b!==PAGE_BUILD&&location.search.indexOf('v='+b)===-1){location.replace(location.pathname+'?v='+encodeURIComponent(b));return;}
+  render(d);
+}).catch(function(e){
   document.getElementById('app').innerHTML='<div class="err">数据加载失败（'+esc(e.message)+'）。请刷新重试，或直接访问仓库查看 data.json。</div>';
 });
 </script>
