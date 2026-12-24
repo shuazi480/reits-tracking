@@ -159,13 +159,29 @@ function summaryBlock(s){
     (s.focus?'<div class="sfocus">'+esc(s.focus)+'</div>':'')+
   '</div>';
 }
-function kpis(s){
+function publicMetricCard(style,title,rows,key,unit,precision,note){
+  var values=(rows||[]).map(function(row){return row[key];})
+    .filter(Number.isFinite).sort(function(a,b){return a-b;});
+  var num='—',sub='暂无公募样本';
+  if(values.length){
+    var mid=Math.floor(values.length/2);
+    var median=values.length%2?values[mid]:(values[mid-1]+values[mid])/2;
+    function display(v){return v.toLocaleString('en-US',{maximumFractionDigits:precision});}
+    num='≈'+display(median)+'<small>'+unit.trim()+'</small>';
+    var range=display(values[0])+'–'+display(values[values.length-1]);
+    var basis=(note||'').replace(/\d+(?= (?:单|标的))/,String(values.length));
+    sub='区间 '+range+unit+(basis?' · '+esc(basis):'');
+  }
+  return '<div class="kpi '+style+'"><div class="cap">'+title+'</div><div class="num">'+num+'</div><div class="sub">'+sub+'</div></div>';
+}
+function kpis(s,charts){
+  charts=charts||{};
   return '<div class="kpis">'+
     '<div class="kpi c1"><div class="cap">追踪项目</div><div class="num">'+s.total_deals+'<small>单</small></div><div class="sub">公募 '+s.public_deals+' · 机构间 '+s.private_deals+'｜已上市/挂牌 '+s.listed_deals+' · 审核/申报中 '+s.in_review_deals+' · 另有 '+s.expansion_deals+' 单扩募推进</div></div>'+
     '<div class="kpi c2"><div class="cap">合计规模</div><div class="num">≈'+s.total_size_yi+'<small>亿元</small></div><div class="sub">实际募集 ≈'+s.actual_raise_yi+' 亿 · 拟募 ≈'+s.planned_raise_yi+' 亿（含扩募）</div></div>'+
-    '<div class="kpi c3"><div class="cap">EV/EBITDA 中位数（公募）</div><div class="num">≈'+s.ev_ebitda.median+'<small>x</small></div><div class="sub">区间 '+s.ev_ebitda.min+'–'+s.ev_ebitda.max+'x · '+esc(s.ev_ebitda.note)+'</div></div>'+
+    publicMetricCard('c3','EV/EBITDA 中位数（公募）',charts.multiples,'ev_ebitda','x',2,s.ev_ebitda&&s.ev_ebitda.note)+
     '<div class="kpi c4"><div class="cap">募集/评估值 中位数</div><div class="num">'+s.premium.median+'<small>x</small></div><div class="sub">区间 '+s.premium.min+'–'+s.premium.max+'x · 评估值 '+s.valuation_range_yi[0]+'–'+s.valuation_range_yi[1]+' 亿 · 折现率 '+esc(s.discount_rate)+'</div></div>'+
-    (s.per_mw?'<div class="kpi c5"><div class="cap">每 MW 估值 中位数（公募）</div><div class="num">≈'+s.per_mw.median.toLocaleString('en-US')+'<small>万/MW</small></div><div class="sub">区间 '+s.per_mw.min.toLocaleString('en-US')+'–'+s.per_mw.max.toLocaleString('en-US')+' 万/MW · '+esc(s.per_mw.note)+'</div></div>':'')+
+    publicMetricCard('c5','每 MW 估值 中位数（公募）',charts.per_mw,'value_wan',' 万/MW',0,s.per_mw&&s.per_mw.note)+
   '</div>';
 }
 function statusBar(s){
@@ -293,7 +309,7 @@ function render(d){
   var html='';
   html+='<section id="overview" style="margin-top:8px">'+
     summaryBlock(d.meta.summary)+
-    (d.stats?kpis(d.stats):'')+
+    (d.stats?kpis(d.stats,d.charts):'')+
     (d.stats?'<div class="card" style="margin-top:12px"><h3>项目状态分布（14 单）</h3>'+statusBar(d.stats)+'</div>':'')+
   '</section>';
   var w=d.weekly&&d.weekly[0];
