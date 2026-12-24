@@ -36,6 +36,10 @@ h3{font-size:14px;color:var(--sub);font-weight:600;margin-bottom:10px}
 .summary .sline{margin-top:8px}
 .summary .sline:first-child{margin-top:0}
 .summary .sfocus{margin-top:8px;color:var(--sub);font-size:13px}
+.market-brief{margin:0 0 12px}
+.market-brief h3{margin-bottom:6px}
+.market-brief .summary{font-size:12.5px;margin:0;padding:10px 12px}
+.market-brief .summary .sline{margin-top:6px}
 /* KPI */
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
 .kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
@@ -141,7 +145,7 @@ footer{margin-top:28px;font-size:12px;color:var(--sub);border-top:1px solid var(
   <footer id="footer"></footer>
 </div>
 <script>
-var PAGE_BUILD='3'; // 与 data.json meta.page_build 同步；不一致时自动刷新，防旧缓存页显示占位符
+var PAGE_BUILD='4'; // 与 data.json meta.page_build 同步；不一致时自动刷新，防旧缓存页显示占位符
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function link(url,label){return url?'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label||'原文')+'</a>':'';}
 function statusBadge(text,level){
@@ -340,6 +344,7 @@ function render(d){
   var html='';
   html+='<section id="overview" style="margin-top:8px">'+
     summaryBlock(d.meta.summary,metrics)+
+    (d.meta.market_summary?'<div class="market-brief"><h3>市场总览摘要</h3>'+summaryBlock(d.meta.market_summary,metrics)+'</div>':'')+
     (d.stats?kpis(d.stats,metrics):'')+
     (d.stats?'<div class="card" style="margin-top:12px"><h3>项目状态分布（14 单）</h3>'+statusBar(d.stats)+'</div>':'')+
   '</section>';
