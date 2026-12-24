@@ -286,6 +286,9 @@
     {"label": "上交所债券信息网（机构间 REITs / 持有型不动产 ABS）", "url": "https://bond.sse.com.cn/", "type": "官方"},
     {"label": "国家发改委 · 通知（REITs 推荐函）", "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/", "type": "官方"},
     {"label": "小楠言REITs：数据中心 REITs 全景盘点（2026-12-17）", "url": "https://mp.weixin.qq.com/s/zrHrGzV0nLxWGC2WQjmtzQ", "type": "新闻"},
-    {"label": "钛媒体：乌兰察布算力产业调研（含远景星河、中金数据，2026-09-13）", "url": "https://news.qq.com/rain/a/20260913A04FYA00", "type": "新闻"}
+    {"label": "钛媒体：乌兰察布算力产业调研（含远景星河、中金数据，2026-09-13）", "url": "https://news.qq.com/rain/a/20260913A04FYA00", "type": "新闻"},
+    {"label": "证券日报：万国扩募廊坊曙成数据中心的机柜设计功率、签约率和计费率（2026-12-24）", "url": "https://finance.eastmoney.com/a/202612243963300064.html", "type": "新闻"},
+    {"label": "新华财经：中金数据乌兰察布项目的 IT 容量、设计 PUE 和配套能源（2026-11-13）", "url": "https://www.cnfin.com/zs-lb/detail/20261113/4495569_1.html", "type": "新闻"},
+    {"label": "新华财经：中金数据乌兰察布项目的投运时间、签约率、上架率和租约周期（2026-12-01）", "url": "https://www.cnfin.com/zs-lb/detail/20261201/4502950_1.html", "type": "新闻"}
   ]
 }
