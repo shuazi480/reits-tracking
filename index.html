@@ -60,6 +60,12 @@ h3{font-size:14px;color:var(--sub);font-weight:600;margin-bottom:10px}
 .multiple-chart{grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr))}
 .multiple-chart .vcol{min-width:66px}
 @media(max-width:560px){
+  .multiple-chart .ev-panel .vcol{min-width:48px}
+}
+.ev-range{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;padding:8px 10px;border-left:3px solid var(--accent);background:var(--track);font-size:12px}
+.ev-range strong{color:var(--accent);font-size:15px;white-space:nowrap}
+.ev-range small{display:block;color:var(--sub);margin-top:2px}
+@media(max-width:560px){
   .multiple-chart .vchart{gap:5px}
   .multiple-chart .vcol{min-width:53px}
   .multiple-chart .vlab{height:64px;overflow:visible}
@@ -211,8 +217,11 @@ function metricDetails(c){
   });
   c.private_metrics.forEach(function(r){
     var refs=Object.keys(r.sources).map(function(k){return link(r.sources[k],k);});
+    var multiple=r.ev_ebitda?'约 '+r.ev_ebitda+'x':'—';
+    if(c.paired_ev.members.indexOf(r.label)!==-1)multiple='<a href="#ev-range">见两单区间</a>';
+    if(r.ev_sources)refs.push(link(r.ev_sources.report,'研报转述 · Reportify'),link(r.ev_sources.call,'3Q26 第 10 页'));
     var inputs=r.valuation_yi?r.valuation_yi+' 亿'+(r.mw?' ÷ 约 '+r.mw+' MW':'')+'。':'';
-    rows.push('<tr><td>机构间 · '+esc(r.label)+'</td><td>'+(r.ev_ebitda?'约 '+r.ev_ebitda+'x':'—')+
+    rows.push('<tr><td>机构间 · '+esc(r.label)+'</td><td>'+multiple+
       '</td><td>'+(r.value_wan?'约 '+r.value_wan:'—')+'</td><td>'+esc(inputs+r.note)+'</td><td>'+refs.join('<br>')+'</td></tr>');
   });
   return '<details class="metric-details" id="metric-details"><summary>查看各项目的计算依据、来源和缺失数据</summary>'+
@@ -226,8 +235,9 @@ function metricCharts(c){
   var dist=(c.distribution||[]).map(function(x){return {label:x.label,sub:x.basis,v:x.rate};});
   var pmw=(c.per_mw||[]).map(function(x){return {label:x.label,sub:x.mw?fmt(x.mw)+' MW':x.sub,v:x.value_wan};});
   var pair=c.paired_ev;
+  var expansion=c.private_metrics.find(function(r){return r.ev_sources;});
   c.private_metrics.forEach(function(r){
-    if(r.ev_ebitda!=null)ev.push({label:r.label,sub:r.basis,v:r.ev_ebitda,approx:true,color:'var(--accent)'});
+    if(r.ev_ebitda!=null)ev.push({label:r.label,sub:r.ev_basis||r.basis,v:r.ev_ebitda,approx:true,color:'var(--accent)'});
     if(r.value_wan!=null)pmw.push({label:r.label,sub:'约 '+r.mw+' MW',v:r.value_wan,approx:true,color:'var(--accent)'});
   });
   ev.sort(function(a,b){return b.v-a.v;});
@@ -239,9 +249,10 @@ function metricCharts(c){
   '</div><div class="src-note">分派率口径见柱下标注，不完全可比。</div>'+
   '<div class="sec-sub">公募与机构间 · EV/EBITDA 和每 MW 估值</div>'+
   '<div class="panels multiple-chart">'+
-    '<div class="panel"><h3>EV/EBITDA（x）</h3>'+vcols(ev,16,'var(--amber)','x')+
+    '<div class="panel ev-panel"><h3>EV/EBITDA（x）</h3>'+vcols(ev,16,'var(--amber)','x')+
+      '<div class="ev-range" id="ev-range"><div><b>'+esc(pair.members.join('、'))+'</b><small>两单共用区间，未披露各自倍数 · '+link(pair.source,'世纪互联 2025 年四季度业绩会第 6 页')+'</small></div><strong>'+esc(pair.range)+'</strong></div>'+
       '<div class="src-note">橙色为公募，以项目评估值作为 EV，除以预测 EBITDA。扩募仅计新增资产。蓝色为机构间交易倍数，预测期间和费用口径有差异。</div>'+
-      '<div class="src-note">'+esc(pair.label)+'两单的 EV/EBITDA '+link(pair.source,pair.range)+'。公司只披露区间，单项倍数未入图。</div></div>'+
+      (expansion?'<div class="src-note">世纪乌兰扩募仅含新增的约 74 MW 资产。'+link(expansion.ev_sources.report,'Reportify 研报转述')+'给出 EV/EBITDA 约 13 倍。'+link(expansion.ev_sources.call,'世纪互联 2026 年三季度业绩会第 10 页')+'称估值超过 13 倍，未说明分母。</div>':'')+'</div>'+
     '<div class="panel"><h3>每 MW 估值（万元/MW）</h3>'+vcols(pmw,10000,'var(--violet)','')+
       '<div class="src-note">评估值（万元）÷ IT 功率（MW）。紫色为公募设计负载，润泽包电、万国不包电。蓝色为机构间估算，太仓采用在运营容量，乌兰扩募采用可签约功率。不同口径仅供参考。</div></div>'+
   '</div>'+metricDetails(c);

@@ -68,14 +68,14 @@
       {"label": "世纪互联", "ev_ebitda": 13, "basis": "绿色 ABS", "note": "绿色 ABS，公司披露约 13 倍，缺对应 IT 功率。", "sources": {"世纪互联 4Q25 第18页": "https://ir.vnet.com/static-files/2e2a7a29-8cdd-4dfc-a3d7-02ca67a4ae1d#page=18"}},
       {"label": "世纪乌兰首发", "note": "27.18 亿元为首发拟发行额，未用于估值计算。缺同口径资产估值、IT 功率和单项 EBITDA。", "sources": {"中国金融信息网 · 拟发行额": "https://m.cnfin.com/kx/zixun/20260120/4368148_1.html"}},
       {"label": "世纪泓源", "valuation_yi": 80.41, "mw": 210, "basis": "在运营", "note": "按太仓项目在运营 IT 容量估算，入池边界待核。", "sources": {"德恒 · 评估值": "https://www.dehenglaw.com/CN/newscontent/0006/037128/2.aspx?MID=0876", "世纪互联 · 容量": "https://www.vnet.com/portal/article/index/cid/14/id/965.html"}, "value_wan": 3829},
-      {"label": "世纪乌兰扩募", "valuation_yi": 23.41, "mw": 74, "basis": "可签约", "note": "新增资产可签约 IT 功率约 74 MW。管理层称估值超过 13 倍，未指明分母。", "sources": {"世纪互联 · 扩募": "https://www.vnet.com/portal/article/index/cid/14/id/1106.html", "3Q26 第10页": "https://21vianetgroupinc.gcs-web.com/static-files/38c0f8a5-893e-46a5-a2a5-0544a0885fe9#page=10"}, "value_wan": 3164},
+      {"label": "世纪乌兰扩募", "valuation_yi": 23.41, "mw": 74, "basis": "可签约", "note": "新增资产可签约 IT 功率约 74 MW。研报转述将本次新增资产的 EV/EBITDA 列为约 13 倍。管理层仅称估值超过 13 倍，未说明分母和预测年度。", "sources": {"世纪互联 · 扩募": "https://www.vnet.com/portal/article/index/cid/14/id/1106.html"}, "value_wan": 3164, "ev_ebitda": 13, "ev_basis": "研报转述", "ev_sources": {"report": "https://reportify.cn/transcripts/1327091615579377664", "call": "https://21vianetgroupinc.gcs-web.com/static-files/38c0f8a5-893e-46a5-a2a5-0544a0885fe9#page=10"}},
       {"label": "中金数据", "note": "IT 容量 230.31 MW，缺对应数据中心的独立估值与 EBITDA。", "sources": {"中国金融信息网": "https://www.cnfin.com/zs-lb/detail/20261113/4495569_1.html"}},
       {"label": "奥飞数据", "note": "天津武清已发行，缺项目评估值、EBITDA 和对应 IT 功率。", "sources": {"完成公告": "https://static.cninfo.com.cn/finalpage/2026-08-17/1225478069.PDF#page=1"}},
       {"label": "有孚网络", "note": "已核发行信息，缺入池资产评估值、EBITDA 和对应 IT 功率。", "sources": {"发行报道": "https://finance.sina.cn/2026-03-09/detail-inhqksxn6991340.d.html?wm=3049_0015"}},
       {"label": "中联数据", "note": "申报规模已知，缺入池资产评估值、EBITDA 和对应 IT 功率。", "sources": {"申报报道": "https://longbridge.com/zh-CN/topics/45828071"}},
       {"label": "汇信数据", "note": "申报规模已知，缺入池资产评估值、EBITDA 和对应 IT 功率。", "sources": {"申报报道": "https://longbridge.com/zh-CN/topics/45828071"}}
     ],
-    "paired_ev": {"label": "世纪乌兰首发、世纪泓源", "range": "约 13–14x", "source": "https://ir.vnet.com/static-files/269d26a9-7e1c-4313-bd7d-cc1d0b330fe0#page=6"},
+    "paired_ev": {"range": "约 13–14x", "source": "https://ir.vnet.com/static-files/269d26a9-7e1c-4313-bd7d-cc1d0b330fe0#page=6", "members": ["世纪乌兰首发", "世纪泓源"]},
     "distribution": [
       {"label": "润泽首发", "rate": 6.77, "basis": "2026E · 评估净值口径（测算）"},
       {"label": "万国首发", "rate": 6.46, "basis": "2026E · 评估净值口径（测算）"},
