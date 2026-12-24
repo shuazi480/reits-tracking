@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数据中心 REITs 发行进展追踪</title>
+<style>
+:root{
+  --bg:#f4f5f7; --card:#ffffff; --ink:#1c2430; --sub:#5b6675; --line:#e4e8ee;
+  --accent:#1a56b0; --accent-soft:#eaf1fb;
+  --green:#1a7f37; --green-soft:#e6f4ea; --orange:#b45309; --orange-soft:#fdf0e0;
+  --gray:#5b6675; --gray-soft:#eef1f4; --red:#b42318; --red-soft:#fdecea;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.65}
+.wrap{max-width:960px;margin:0 auto;padding:16px 14px 48px}
+header{padding:22px 0 10px}
+h1{font-size:23px;letter-spacing:.5px}
+.subtitle{color:var(--sub);font-size:13px;margin-top:4px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--line)}
+.badge.green{background:var(--green-soft);color:var(--green)}
+.badge.orange{background:var(--orange-soft);color:var(--orange)}
+.badge.gray{background:var(--gray-soft);color:var(--gray)}
+.badge.red{background:var(--red-soft);color:var(--red)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+nav a{font-size:13px;color:var(--accent);text-decoration:none;background:var(--card);border:1px solid var(--line);padding:4px 12px;border-radius:16px}
+section{margin-top:22px}
+h2{font-size:18px;padding-left:10px;border-left:4px solid var(--accent);margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px}
+.summary{background:var(--accent-soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;margin-bottom:12px}
+.hl{padding:10px 0;border-bottom:1px dashed var(--line)}
+.hl:last-child{border-bottom:none}
+.hl-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:4px}
+.hl-date{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
+.hl-text{font-size:14px}
+.hl-src{font-size:12px;color:var(--sub);margin-top:4px}
+a{color:var(--accent)}
+.deal-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.deal-name{font-size:16px;font-weight:600}
+.code{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
+.kv{display:grid;grid-template-columns:88px 1fr;gap:4px 10px;font-size:13.5px;margin-top:6px}
+.kv dt{color:var(--sub)}
+.kv dd{word-break:break-all}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.links a{font-size:12.5px;text-decoration:none;background:var(--accent-soft);padding:3px 10px;border-radius:14px}
+.src-note{font-size:12px;color:var(--sub);margin-top:8px}
+.tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--gray-soft);color:var(--sub);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.watch-status{font-size:12px}
+.log-entry{margin-bottom:10px}
+.log-date{font-weight:600;font-size:14px}
+.log-period{color:var(--sub);font-size:12.5px;margin-left:8px}
+.log-summary{font-size:13.5px;margin-top:4px}
+ol.sources{padding-left:22px;font-size:13.5px}
+ol.sources li{margin-bottom:6px}
+footer{margin-top:28px;font-size:12px;color:var(--sub);border-top:1px solid var(--line);padding-top:14px}
+.err{background:var(--red-soft);color:var(--red);padding:12px;border-radius:8px;font-size:13px}
+@media (max-width:600px){
+  h1{font-size:20px}
+  .kv{grid-template-columns:76px 1fr}
+  .wrap{padding:12px 10px 40px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="title">数据中心 REITs 发行进展追踪</h1>
+    <div class="subtitle" id="subtitle"></div>
+    <div class="meta" id="meta"></div>
+    <nav>
+      <a href="#weekly">本周焦点</a>
+      <a href="#public">公募 REITs</a>
+      <a href="#private">机构间 REITs</a>
+      <a href="#valuation">估值对比</a>
+      <a href="#watch">储备项目</a>
+      <a href="#log">更新日志</a>
+      <a href="#sources">数据来源</a>
+    </nav>
+  </header>
+  <div id="app"><div class="card">加载中…</div></div>
+  <footer id="footer"></footer>
+</div>
+<script>
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function link(url,label){return url?'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label||'原文')+'</a>':'';}
+function statusBadge(text,level){
+  var cls=level==='listed'?'green':(level==='progress'||level==='pipeline')?'orange':(level==='stopped'?'red':'gray');
+  return '<span class="badge '+cls+'">'+esc(text)+'</span>';
+}
+function hlItem(h){
+  return '<div class="hl"><div class="hl-head"><span class="hl-date">'+esc(h.date)+'</span><span class="badge">'+esc(h.tag)+'</span></div>'+
+    '<div class="hl-text">'+esc(h.text)+'</div>'+
+    '<div class="hl-src">来源：'+esc(h.source)+(h.url?' · '+link(h.url,'查看原文'):'')+'</div></div>';
+}
+function dealCard(d){
+  var rows=[
+    ['原始权益人',d.originator],['管理人',d.manager],['上市时间',d.listed],
+    ['募集规模',d.raise],['底层资产',d.assets],['估值',d.valuation],
+    ['分派率',d.distribution],['扩募拟募',d.expansion_plan],['扩募估值',d.expansion_valuation],
+    ['扩募进展',d.expansion_progress],['最新动态',d.latest]
+  ];
+  var kv=rows.filter(function(r){return r[1]&&r[1]!=='—';}).map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>';}).join('');
+  var links=(d.links||[]).map(function(l){return link(l.url,l.label);}).join('');
+  return '<div class="card"><div class="deal-head"><span class="deal-name">'+esc(d.name)+'</span><span class="code">'+esc(d.code)+' · '+esc(d.exchange)+'</span>'+statusBadge(d.status,d.status_level)+'</div>'+
+    '<dl class="kv">'+kv+'</dl>'+
+    (links?'<div class="links">'+links+'</div>':'')+
+    '<div class="src-note">信息来源：'+esc(d.source)+'</div></div>';
+}
+function render(d){
+  document.getElementById('title').textContent=d.meta.title;
+  document.getElementById('subtitle').textContent=d.meta.subtitle||'';
+  document.getElementById('meta').innerHTML=
+    '<span class="badge">'+esc(d.meta.issue)+'</span>'+
+    '<span class="badge green">更新于 '+esc(d.meta.updated_at)+'</span>'+
+    '<span class="badge gray">数据截至 '+esc(d.meta.data_asof)+'</span>';
+  var html='';
+  var w=d.weekly&&d.weekly[0];
+  if(w){
+    html+='<section id="weekly"><h2>本周焦点</h2><div class="summary">'+esc(w.summary)+'</div><div class="card">'+w.highlights.map(hlItem).join('')+'</div></section>';
+  }
+  html+='<section id="public"><h2>公募 REITs（'+d.public_reits.length+' 单）</h2>'+d.public_reits.map(dealCard).join('')+'</section>';
+  html+='<section id="private"><h2>机构间 REITs · 持有型不动产 ABS（'+d.private_reits.length+' 单）</h2><div class="tablewrap"><table><thead><tr><th>项目</th><th>原始权益人</th><th>底层资产</th><th>状态</th><th>规模</th><th>备注</th><th>来源</th></tr></thead><tbody>'+
+    d.private_reits.map(function(r){
+      return '<tr><td>'+esc(r.name)+(r.url?'<br>'+link(r.url,'挂牌信息'):'')+'</td><td>'+esc(r.originator)+'</td><td>'+esc(r.assets)+'</td><td>'+statusBadge(r.status,r.status_level)+'</td><td>'+esc(r.size)+'</td><td>'+esc(r.notes)+'</td><td class="code">'+esc(r.source)+'</td></tr>';
+    }).join('')+'</tbody></table></div></section>';
+  html+='<section id="valuation"><h2>估值与倍数对比</h2><div class="tablewrap"><table><thead><tr><th>项目</th><th>评估值</th><th>募集</th><th>募集/估值</th><th>Cap Rate</th><th>折现率</th><th>预计分派率</th></tr></thead><tbody>'+
+    d.valuation_compare.map(function(r){
+      return '<tr><td>'+esc(r.deal)+'</td><td>'+esc(r.valuation)+'</td><td>'+esc(r.raise)+'</td><td>'+esc(r.raise_to_val)+'</td><td>'+esc(r.cap_rate)+'</td><td>'+esc(r.discount)+'</td><td>'+esc(r.distribution)+'</td></tr>';
+    }).join('')+'</tbody></table></div><div class="src-note">注：募集/估值比、EV/EBITDA 等为按公开数据推算，标注「测算」；分派率口径见各行说明。</div></section>';
+  html+='<section id="watch"><h2>储备 / 关注项目</h2>'+d.watchlist.map(function(x){
+    return '<div class="card"><div class="deal-head"><span class="deal-name">'+esc(x.name)+'</span><span class="badge gray watch-status">'+esc(x.status)+'</span></div><div class="hl-text">'+esc(x.detail)+'</div><div class="hl-src">来源：'+esc(x.source)+(x.url?' · '+link(x.url,'查看'):'')+'</div></div>';
+  }).join('')+'</section>';
+  html+='<section id="log"><h2>更新日志</h2><div class="card">'+d.weekly.map(function(e){
+    return '<div class="log-entry"><span class="log-date">'+esc(e.date)+'</span><span class="log-period">'+esc(e.period)+'</span><div class="log-summary">'+esc(e.summary)+'</div></div>';
+  }).join('')+'</div></section>';
+  html+='<section id="sources"><h2>数据来源</h2><div class="card"><ol class="sources">'+d.sources.map(function(s){
+    return '<li>'+link(s.url,s.label)+' <span class="badge '+(s.type==='官方'?'green':'gray')+'">'+esc(s.type)+'</span></li>';
+  }).join('')+'</ol></div></section>';
+  document.getElementById('app').innerHTML=html;
+  document.getElementById('footer').innerHTML=esc(d.meta.methodology)+'<br>本页每周自动更新，数据以发改委、沪深交易所官方披露为准；新闻信息已标注来源并交叉核验。';
+}
+fetch('data.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(render).catch(function(e){
+  document.getElementById('app').innerHTML='<div class="err">数据加载失败（'+esc(e.message)+'）。请刷新重试，或直接访问仓库查看 data.json。</div>';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+# 数据中心 REITs 发行进展追踪
+
+在线看板：<https://shuazi480.github.io/reits-tracking/>
+
+追踪国内数据中心 / 智算中心 REITs（公募 + 机构间持有型不动产 ABS）的发行进展：审核状态、估值与倍数、底层资产与容量、募集规模、监管动态。每周更新。
+
+## 文件结构
+
+- `index.html` — 看板页面（纯静态，无外部依赖，读取 `data.json` 渲染）
+- `data.json` — 全部看板数据（唯一数据源，更新页面 = 更新此文件）
+- `scripts/fetch_exchanges.py` — 交易所官方数据抓取脚本（Python 标准库，无第三方依赖）
+- `snapshots/raw_YYYYMMDD.json` — 每期原始抓取快照（留档备查）
+
+## 每周更新流程
+
+1. 运行 `python3 scripts/fetch_exchanges.py`（默认抓取近 8 天窗口），得到本期快照与上期差异摘要。
+2. 结合差异摘要与公开信息检索，核实本周 IDC REITs 进展（万国、润泽、中金数据、世纪互联、奥飞、中联、江天、有孚、汇信、远景等）。**以发改委、沪深交易所官方披露为准，新闻须交叉核验并标注来源。**
+3. 更新 `data.json`：
+   - `weekly` 数组头部新增本期记录：`{date, period, summary, highlights:[{date, tag, text, url, source}]}`；
+   - 更新 `public_reits` / `private_reits` / `watchlist` / `valuation_compare` 中变化字段；
+   - 更新 `meta.updated_at` / `meta.data_asof` / `meta.issue`。
+   - 估值倍数只能取自招募书/评估报告原文；推算值必须标注「测算」。
+4. `git add -A && git commit && git push`，GitHub Pages 自动发布（约 1 分钟生效）。
+5. 将本期摘要（3–5 条要点 + 看板链接）发送到飞书「用户 45ce」会话。
+
+## 官方数据接口（2026-12-24 实测可用）
+
+所有接口需带 `Referer` 与浏览器 `User-Agent`。
+
+| 用途 | 接口 |
+|---|---|
+| 上交所项目审核状态 | `https://query.sse.com.cn/commonSoaQuery.do?isPagination=true&bond_type=4&sqlId=ZQ_XMLB&pageHelp.pageSize=50&pageHelp.pageNo=1&pageHelp.beginPage=1`（Referer: `https://www.sse.com.cn/reits/home/`；状态码映射见脚本 `SSE_STATUS`） |
+| 上交所 REITs 公告 | 同上 host，`sqlId=REITS_BULLETIN&fundCode=&startDate=YYYY-MM-DD&endDate=YYYY-MM-DD`（可按 `fundCode` 过滤，如 508060） |
+| 深交所项目动态 | `https://reits.szse.cn/api/reits/projectrends/query?pageIndex=0&pageSize=100&keywords=&biztypsb=21&bizType=2`（21=首发，23=扩募；Referer: `https://reits.szse.cn/projectdynamic/index.html`） |
+| 深交所信息披露 | `https://reits.szse.cn/api/reits/infodisc/query?pageIndex=0&pageSize=50&keywords=数据中心&bizType=2`（Referer: `https://reits.szse.cn/disclosure/index.html`；PDF 原文 = `https://reportdocs.static.szse.cn` + `dfpth`） |
+| 上交所 ABS 发行/上市 | `https://query.sse.com.cn/commonQuery.do?isPagination=true&pageHelp.pageSize=100&sqlId=COMMON_SSEBOND_SY_YWTS_GD_CX_L_NEW&bulletinType=证券公司资产支持证券&actionType=债券上市&STARTDATE=YYYY-MM-DD&ENDDATE=YYYY-MM-DD`（Referer: `https://bond.sse.com.cn/disclosure/more/index.shtml`） |
+| 发改委通知列表 | `https://www.ndrc.gov.cn/xxgk/zcfb/tz/`（静态 HTML，正则提取标题/链接；站内搜索接口受限） |
+
+## 已知限制
+
+- 深交所 `infodisc` 仅覆盖审核阶段披露（bizType=2）；上市后的基金公告在深交所主站基金公告频道，脚本未覆盖，需网页检索补充。
+- 机构间 REITs 的审核状态（受理/反馈）不在公募 REITs 平台，ABS 简称无法直接区分底层资产，脚本输出为「候选」，需人工确认。
+- 润泽 REIT 基金代码未从官方接口直接核验，页面链接至深交所基金列表页。
+- 发改委推荐函以官网列表页为准；新闻转引的推荐信息须待官网核实。
+
+## 数据口径
+
+- 估值：评估报告收益法结果，注明评估基准日。
+- Cap Rate = 预测年度运营净收益 / 资产评估价值（招募书口径）。
+- 分派率：注明年化区间与计算口径（评估净值 / 实际募集）。
+- 「测算」= 按公开数据推算，非官方披露。
