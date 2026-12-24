@@ -248,7 +248,8 @@
     {"name": "中联数据", "originator": "中联数据", "assets": "见申报文件", "status": "已受理", "status_level": "progress", "size": "拟发 60.4 亿元", "valuation": "见计划说明书（申报稿）", "notes": "—", "source": "新闻"},
     {"name": "汇信数据", "originator": "汇信数据", "assets": "见申报文件", "status": "已反馈", "status_level": "progress", "size": "拟发 52.08 亿元", "valuation": "见计划说明书（申报稿）", "notes": "—", "source": "新闻"}
   ],
-  "private_disclosure_note": "机构间 REITs（持有型不动产 ABS）的资产估值在《计划说明书》/《招募说明书》中披露（如世纪乌兰扩募资产估值 23.41 亿元）；NOI/EBITDA、可供分配现金流与分派率在《评级报告》《现金流测算报告》中披露，可据此推算 EV/EBITDA。注意：上交所债券平台可查询的公告接口（BS_ZQ_GGLL）不索引 ABS 披露文件，需直接查阅计划说明书/评级报告 PDF 原文。机构间交易倍数与每 MW 估值的来源及缺项见图表下方明细。",
+  "private_disclosure_note": "机构间项目的估值和盈利预测可优先查阅《计划说明书》及所附评估、现金流测算材料。部分项目未取得完整原文。本页另引用公司业绩会披露的交易倍数及研报转述，并逐项标注来源。仅披露区间的项目保留区间，计算依据不足的指标留空。",
+  "private_disclosure_source": {"url": "https://www.vnet.com/portal/article/index/cid/14/id/1106.html", "label": "世纪乌兰扩募新增资产估值为 23.41 亿元（世纪互联公告）"},
   "watchlist": [
     {
       "name": "远景星河基地（远景科技集团）",

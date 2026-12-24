@@ -306,7 +306,7 @@ function render(d){
     d.private_reits.map(function(r){
       return '<tr><td>'+esc(r.name)+(r.url?'<br>'+link(r.url,'挂牌信息'):'')+'</td><td>'+esc(r.originator)+'</td><td>'+esc(r.assets)+'</td><td>'+statusBadge(r.status,r.status_level)+'</td><td>'+esc(r.size)+'</td><td>'+esc(r.valuation||'见计划说明书')+'</td><td>'+esc(r.notes)+'</td><td class="code">'+esc(r.source)+'</td></tr>';
     }).join('')+'</tbody></table></div>'+
-    (d.private_disclosure_note?'<div class="src-note">'+esc(d.private_disclosure_note)+'</div>':'')+'</section>';
+    (d.private_disclosure_note?'<div class="src-note">'+esc(d.private_disclosure_note)+(d.private_disclosure_source?' '+link(d.private_disclosure_source.url,d.private_disclosure_source.label):'')+'</div>':'')+'</section>';
   html+='<section id="valuation"><h2>估值与倍数对比</h2><div class="tablewrap"><table><thead><tr><th>项目</th><th>评估值</th><th>募集</th><th>募集/估值</th><th>EV/EBITDA</th><th>每 MW 估值</th><th>Cap Rate</th><th>折现率</th><th>预计分派率</th></tr></thead><tbody>'+
     d.valuation_compare.map(function(r){
       return '<tr><td>'+esc(r.deal)+'</td><td>'+esc(r.valuation)+'</td><td>'+esc(r.raise)+'</td><td>'+esc(r.raise_to_val)+'</td><td>'+esc(r.ev_ebitda||'—')+'</td><td>'+esc(r.per_mw||'—')+'</td><td>'+esc(r.cap_rate)+'</td><td>'+esc(r.discount)+'</td><td>'+esc(r.distribution)+'</td></tr>';
