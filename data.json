@@ -7,7 +7,12 @@
     "issue": "第 1 期（创刊）",
     "page_url": "https://shuazi480.github.io/reits-tracking/",
     "methodology": "以国家发改委、沪深交易所官方披露为准；新闻信息仅作补充并标注来源、交叉核验。估值与倍数取自招募说明书/评估报告，推算值标注「测算」。",
-    "summary": "总结：截至 2026-12-24，数据中心 REITs 共 14 单、合计约 581 亿元——9 单已上市/挂牌（实际募集约 228 亿），5 单审核/申报中（拟募约 227.3 亿），另有 2 单公募扩募推进中（拟募 125.37 亿）。已披露评估值区间 19.33–75.77 亿元，EV/EBITDA 集中于 13.5–13.6x（2026E/2027E、评估值口径、测算），募集/估值溢价 1.02–1.24x（中位数 1.21x），折现率均为 7.75%。本周焦点：万国扩募上市申请提交（12/24）、中金数据算电协同机构间 REIT 挂牌（12/17）。"
+    "summary": {
+      "overall": "总结：截至 2026-12-24，数据中心 REITs 共 14 单、合计约 581 亿元——9 单已上市/挂牌（实际募集约 228 亿），5 单审核/申报中（拟募约 227.3 亿），另有 2 单公募扩募推进中（拟募 125.37 亿）。",
+      "public": "公募 REITs 5 单、约 309 亿元：2 单已上市（实际募集 69 亿）；2 单扩募推进（拟募 125.37 亿，润泽已问询、万国已申报）；3 单首发在路上（拟募 114.78 亿，发改委已推荐至证监会）。已披露评估值 19.33–75.77 亿元；EV/EBITDA 13.52–13.64x（中位数 13.55x），募集/估值 1.02–1.24x（中位数 1.21x），折现率均为 7.75%。",
+      "private": "机构间 REITs 9 单、约 272 亿元：7 单已挂牌（实际募集约 159 亿，含世纪乌兰扩募、中金数据算电协同）；2 单审核中（拟发 112.5 亿）。评估值/EBITDA 未公开披露，EV/EBITDA 暂缺；已披露发行规模 32–60.4 亿元（4 单）。",
+      "focus": "本周焦点：万国扩募上市申请提交（12/24）；中金数据机构间 REIT 挂牌（12/17）。"
+    }
   },
   "stats": {
     "total_deals": 14,
@@ -20,26 +25,31 @@
     "actual_raise_yi": 228,
     "planned_raise_yi": 352.7,
     "valuation_range_yi": [19.33, 75.77],
-    "ev_ebitda": {"min": 13.5, "max": 13.6, "median": 13.6, "note": "2026E/2027E · 评估值口径 · 测算 · 样本 3 单"},
+    "ev_ebitda": {"min": 13.52, "max": 13.64, "median": 13.55, "note": "2026E/2027E · 评估值口径 · 测算 · 样本 3 单（均为公募）"},
     "premium": {"min": 1.02, "max": 1.24, "median": 1.21, "note": "募集/评估值 · 测算"},
     "cap_rate_range": "7.36%–7.43%（2027E）",
     "discount_rate": "7.75%"
   },
   "charts": {
-    "public_valuation": [
-      {"label": "润泽首发 · A-18", "sub": "已上市", "status": "listed", "valuation_yi": 37.25, "raise_yi": 45, "raise_basis": "实际"},
-      {"label": "润泽扩募 · A-7/A-8", "sub": "已问询", "status": "expansion", "valuation_yi": 75.77, "raise_yi": 76.97, "raise_basis": "拟"},
-      {"label": "万国首发 · 昆山花桥", "sub": "已上市", "status": "listed", "valuation_yi": 19.33, "raise_yi": 24, "raise_basis": "实际"},
-      {"label": "万国扩募 · 廊坊曙成", "sub": "已申报", "status": "expansion", "valuation_yi": null, "raise_yi": 48.4, "raise_basis": "拟"},
-      {"label": "中联数据（拟）", "sub": "发改委已推荐", "status": "pipeline", "valuation_yi": null, "raise_yi": 79.71, "raise_basis": "拟"},
-      {"label": "奥飞数据（拟）", "sub": "发改委已推荐", "status": "pipeline", "valuation_yi": null, "raise_yi": 20.99, "raise_basis": "拟"},
-      {"label": "江天数科（拟）", "sub": "发改委已推荐", "status": "pipeline", "valuation_yi": null, "raise_yi": 14.08, "raise_basis": "拟"}
+    "size_public": [
+      {"label": "中联（拟）", "sub": "发改委已推荐", "value_yi": 79.71, "basis": "拟"},
+      {"label": "润泽扩募", "sub": "已问询", "value_yi": 76.97, "basis": "拟"},
+      {"label": "万国扩募", "sub": "已申报", "value_yi": 48.4, "basis": "拟"},
+      {"label": "润泽首发", "sub": "已上市", "value_yi": 45, "basis": "实际"},
+      {"label": "万国首发", "sub": "已上市", "value_yi": 24, "basis": "实际"},
+      {"label": "奥飞（拟）", "sub": "发改委已推荐", "value_yi": 20.99, "basis": "拟"},
+      {"label": "江天（拟）", "sub": "发改委已推荐", "value_yi": 14.08, "basis": "拟"}
     ],
-    "private_size": [
-      {"label": "世纪乌兰（世纪互联）", "sub": "首发+扩募已挂牌", "status": "listed", "size_yi": 32, "basis": "实际（首发17+扩募15）"},
-      {"label": "中金数据 · 中金26A", "sub": "2026-12-17 挂牌", "status": "listed", "size_yi": 36.52, "basis": "实际（优先级A）"},
-      {"label": "中联数据", "sub": "已受理", "status": "progress", "size_yi": 60.4, "basis": "拟发行"},
-      {"label": "汇信数据", "sub": "已反馈", "status": "progress", "size_yi": 52.08, "basis": "拟发行"}
+    "size_private": [
+      {"label": "中联", "sub": "已受理", "value_yi": 60.4, "basis": "拟"},
+      {"label": "汇信", "sub": "已反馈", "value_yi": 52.08, "basis": "拟"},
+      {"label": "中金26A", "sub": "12-17 挂牌", "value_yi": 36.52, "basis": "实际"},
+      {"label": "世纪乌兰", "sub": "首发+扩募挂牌", "value_yi": 32, "basis": "实际"}
+    ],
+    "valuation": [
+      {"label": "润泽扩募", "sub": "A-7/A-8 · 2026-03", "value_yi": 75.77},
+      {"label": "润泽首发", "sub": "A-18 · 2025-03", "value_yi": 37.25},
+      {"label": "万国首发", "sub": "昆山 · 2025-03", "value_yi": 19.33}
     ],
     "multiples": [
       {"label": "润泽首发 · A-18", "ev_ebitda": 13.55, "ev_basis": "2026E EBITDA 2.75亿", "premium": 1.21},
