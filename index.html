@@ -195,9 +195,20 @@ function kpis(s,metrics){
 }
 function statusBar(s){
   var total=s.listed_deals+s.in_review_deals;
-  var p1=(s.listed_deals/total*100).toFixed(1),p2=(s.in_review_deals/total*100).toFixed(1);
-  return '<div class="statusbar"><div style="width:'+p1+'%;background:var(--green)" title="已上市/挂牌 '+s.listed_deals+' 单"></div><div style="width:'+p2+'%;background:var(--amber)" title="审核/申报中 '+s.in_review_deals+' 单"></div></div>'+
-  '<div class="legend"><span><i style="background:var(--green)"></i>已上市/挂牌 '+s.listed_deals+' 单（公募 2 + 机构间 7）</span><span><i style="background:var(--amber)"></i>审核/申报中 '+s.in_review_deals+' 单（公募首发 3 + 机构间 2）</span><span><i style="background:var(--violet)"></i>另有 '+s.expansion_deals+' 单公募扩募推进中（拟募 125.37 亿）</span></div>';
+  var pub=s.expansion_deals;            // 已上市公募（同时扩募推进中）
+  var priv=s.listed_deals-pub;          // 已挂牌机构间
+  var pct=function(n){return (n/total*100).toFixed(2);};
+  return '<div class="statusbar">'+
+    '<div style="width:'+pct(pub)+'%;background:var(--violet)" title="已上市公募 '+pub+' 单 · 扩募推进中"></div>'+
+    '<div style="width:'+pct(priv)+'%;background:var(--green)" title="已挂牌机构间 '+priv+' 单"></div>'+
+    '<div style="width:'+pct(s.in_review_deals)+'%;background:var(--amber)" title="审核/申报中 '+s.in_review_deals+' 单"></div>'+
+  '</div>'+
+  '<div class="legend">'+
+    '<span><i style="background:var(--violet)"></i>已上市公募 '+pub+' 单 · 扩募推进中（拟募 125.37 亿）</span>'+
+    '<span><i style="background:var(--green)"></i>已挂牌机构间 '+priv+' 单</span>'+
+    '<span><i style="background:var(--amber)"></i>审核/申报中 '+s.in_review_deals+' 单（公募首发 3 + 机构间 2）</span>'+
+  '</div>'+
+  '<div class="src-note">已上市/挂牌合计 '+s.listed_deals+' 单（紫 '+pub+' + 绿 '+priv+'）；紫 + 绿 + 黄 = '+total+' 单。扩募的 2 单即已上市公募，非额外新增。</div>';
 }
 /* 竖柱图：柱顶标数、降序排列，高度即排名 */
 function vcols(items,max,color,unit){
