@@ -154,6 +154,7 @@ function summaryBlock(s,metrics){
   if(typeof s==='string')return '<div class="summary">'+esc(s)+'</div>';
   var publicText=(s.public||'')
     .replace('{ev_ebitda}',metrics.ev?metrics.ev.range+'x（中位数 '+metrics.ev.median+'x）':'暂无公募样本')
+    .replace('{premium}',metrics.premium?metrics.premium.range+'x（中位数 '+metrics.premium.median+'x）':'暂无公募样本')
     .replace('{per_mw}',metrics.mw?metrics.mw.range+' 万元/MW（中位数约 '+metrics.mw.median+' 万，测算）':'暂无公募样本');
   return '<div class="summary">'+
     '<div class="sline">'+esc(s.overall)+'</div>'+
@@ -185,11 +186,12 @@ function publicMetricCard(style,title,metric,unit,note){
   return '<div class="kpi '+style+'"><div class="cap">'+title+'</div><div class="num">'+num+'</div><div class="sub">'+sub+'</div></div>';
 }
 function kpis(s,metrics){
+  var premium=metrics.premium;
   return '<div class="kpis">'+
     '<div class="kpi c1"><div class="cap">追踪项目</div><div class="num">'+s.total_deals+'<small>单</small></div><div class="sub">公募 '+s.public_deals+' · 机构间 '+s.private_deals+'｜已上市/挂牌 '+s.listed_deals+' · 审核/申报中 '+s.in_review_deals+' · 另有 '+s.expansion_deals+' 单扩募推进</div></div>'+
     '<div class="kpi c2"><div class="cap">合计规模</div><div class="num">≈'+s.total_size_yi+'<small>亿元</small></div><div class="sub">实际募集 ≈'+s.actual_raise_yi+' 亿 · 拟募 ≈'+s.planned_raise_yi+' 亿（含扩募）</div></div>'+
     publicMetricCard('c3','EV/EBITDA 中位数（公募）',metrics.ev,'x',s.ev_ebitda&&s.ev_ebitda.note)+
-    '<div class="kpi c4"><div class="cap">募集/评估值 中位数</div><div class="num">'+s.premium.median+'<small>x</small></div><div class="sub">区间 '+s.premium.min+'–'+s.premium.max+'x · 评估值 '+s.valuation_range_yi[0]+'–'+s.valuation_range_yi[1]+' 亿 · 折现率 '+esc(s.discount_rate)+'</div></div>'+
+    '<div class="kpi c4"><div class="cap">募集/评估值 中位数</div><div class="num">'+(premium?premium.median+'<small>x</small>':'—')+'</div><div class="sub">'+(premium?'区间 '+premium.range+'x':'暂无公募样本')+' · 评估值 '+s.valuation_range_yi[0]+'–'+s.valuation_range_yi[1]+' 亿 · 折现率 '+esc(s.discount_rate)+'</div></div>'+
     publicMetricCard('c5','每 MW 估值 中位数（公募）',metrics.mw,' 万/MW',s.per_mw&&s.per_mw.note)+
   '</div>';
 }
@@ -323,6 +325,7 @@ function render(d){
   var charts=d.charts||{};
   var metrics={
     ev:metricStats(charts.multiples,'ev_ebitda',2),
+    premium:metricStats(charts.multiples,'premium',2),
     mw:metricStats(charts.per_mw,'value_wan',0)
   };
   document.getElementById('title').textContent=d.meta.title;
