@@ -19,8 +19,9 @@
    - `weekly` 数组头部新增本期记录：`{date, period, summary, highlights:[{date, tag, text, url, source}]}`；
    - 更新 `public_reits` / `private_reits` / `watchlist` / `valuation_compare` 中变化字段；
    - 更新 `meta.updated_at` / `meta.data_asof` / `meta.issue`；
-   - **同步更新顶部看板字段**：`meta.summary` 为对象 `{overall, public, private, focus}`（总结导语按公募/机构间分开写，含单数/状态分布/倍数区间与中位数/本周焦点）、`stats`（KPI 大数字：单数、规模、EV/EBITDA 与募集/估值的中位数及区间）、`charts`（竖柱图数值，均降序排列：`size_public` 公募募集规模、`size_private` 机构间发行规模——两图共用刻度可跨类别比较；`valuation` 公募评估值、`multiples` EV/EBITDA 与溢价、`distribution` 分派率；机构间评估值/EBITDA 未公开披露，不硬凑倍数对比）；
+   - **同步更新顶部看板字段**：`meta.summary` 为对象 `{overall, public, private, focus}`（总结导语按公募/机构间分开写，含单数/状态分布/倍数区间与中位数/本周焦点）、`stats`（KPI 大数字：单数、规模、EV/EBITDA 与募集/估值的中位数及区间、`per_mw` 每 MW 估值中位数及区间）、`charts`（竖柱图数值，均降序排列：`size_public` 公募募集规模、`size_private` 机构间发行规模——两图共用刻度可跨类别比较；`valuation` 公募评估值、`multiples` EV/EBITDA 与溢价、`distribution` 分派率、`per_mw` 每 MW 估值；机构间评估值/EBITDA 未公开披露，不硬凑倍数对比）；
    - 估值倍数只能取自招募书/评估报告原文；推算值必须标注「测算」。EV/EBITDA = 评估值 ÷ 预测年度 EBITDA（招募书现金流测算表）；扩募无 EBITDA 时可用 Cap Rate 倒算 NOI 口径并注明。
+   - **每 MW 估值** = 评估值 ÷ 设计 IT 负载（MW）。IT 负载取招募书「机柜总功率 / 机柜电力设计容量」（kW÷1000），非含 PUE 的总用电。`charts.per_mw` 每项含 `{label, sub, value_wan(万元/MW), mw, valuation_yi}`，`valuation_compare` 加 `per_mw` 列，`public_reits.assets` 补机柜数与 MW。注意包电（润泽）vs 不包电（万国）口径差异，须在图注/总结标明。
 4. `git add -A && git commit && git push`，GitHub Pages 自动发布（约 1 分钟生效）。
 5. 将本期摘要（3–5 条要点 + 看板链接）发送到飞书「用户 45ce」会话。
 

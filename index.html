@@ -44,7 +44,7 @@ h3{font-size:14px;color:var(--sub);font-weight:600;margin-bottom:10px}
 .kpi .num small{font-size:15px;font-weight:500;color:var(--sub);margin-left:4px}
 .kpi .sub{font-size:12px;color:var(--sub)}
 .kpi.c1 .num{color:var(--accent)} .kpi.c2 .num{color:var(--green)}
-.kpi.c3 .num{color:var(--amber)} .kpi.c4 .num{color:var(--rose)}
+.kpi.c3 .num{color:var(--amber)} .kpi.c4 .num{color:var(--rose)} .kpi.c5 .num{color:var(--violet)}
 /* status bar */
 .statusbar{display:flex;height:20px;border-radius:5px;overflow:hidden;margin:8px 0 6px}
 .statusbar div{height:100%}
@@ -146,6 +146,7 @@ function kpis(s){
     '<div class="kpi c2"><div class="cap">合计规模</div><div class="num">≈'+s.total_size_yi+'<small>亿元</small></div><div class="sub">实际募集 ≈'+s.actual_raise_yi+' 亿 · 拟募 ≈'+s.planned_raise_yi+' 亿（含扩募）</div></div>'+
     '<div class="kpi c3"><div class="cap">EV/EBITDA 中位数（公募）</div><div class="num">≈'+s.ev_ebitda.median+'<small>x</small></div><div class="sub">区间 '+s.ev_ebitda.min+'–'+s.ev_ebitda.max+'x · '+esc(s.ev_ebitda.note)+'</div></div>'+
     '<div class="kpi c4"><div class="cap">募集/评估值 中位数</div><div class="num">'+s.premium.median+'<small>x</small></div><div class="sub">区间 '+s.premium.min+'–'+s.premium.max+'x · 评估值 '+s.valuation_range_yi[0]+'–'+s.valuation_range_yi[1]+' 亿 · 折现率 '+esc(s.discount_rate)+'</div></div>'+
+    (s.per_mw?'<div class="kpi c5"><div class="cap">每 MW 估值 中位数（公募）</div><div class="num">≈'+s.per_mw.median.toLocaleString('en-US')+'<small>万/MW</small></div><div class="sub">区间 '+s.per_mw.min.toLocaleString('en-US')+'–'+s.per_mw.max.toLocaleString('en-US')+' 万/MW · '+esc(s.per_mw.note)+'</div></div>':'')+
   '</div>';
 }
 function statusBar(s){
@@ -183,12 +184,14 @@ function metricCharts(c){
   var ev=(c.multiples||[]).map(function(m){return {label:m.label,sub:m.ev_basis,v:m.ev_ebitda};});
   var prem=(c.multiples||[]).map(function(m){return {label:m.label,sub:'募集 ÷ 评估值',v:m.premium};});
   var dist=(c.distribution||[]).map(function(x){return {label:x.label,sub:x.basis,v:x.rate};});
+  var pmw=(c.per_mw||[]).map(function(x){return {label:x.label,sub:x.sub,v:x.value_wan};});
   return '<div class="panels">'+
     '<div class="panel"><h3>项目评估值（亿元）</h3>'+vcols(val,80,'var(--accent)','')+'</div>'+
+    '<div class="panel"><h3>每 MW 估值（万元/MW）</h3>'+vcols(pmw,10000,'var(--violet)','')+'</div>'+
     '<div class="panel"><h3>EV/EBITDA（x）</h3>'+vcols(ev,16,'var(--amber)','x')+'</div>'+
     '<div class="panel"><h3>募集 / 评估值（x）</h3>'+vcols(prem,1.5,'var(--rose)','x')+'</div>'+
     '<div class="panel"><h3>预计现金分派率（%）</h3>'+vcols(dist,8,'var(--green)','%')+'</div>'+
-  '</div><div class="src-note">机构间 REITs 评估值与 EBITDA 未公开披露，以上倍数仅公募 3 单；润泽扩募 EV/EBITDA 为 2027E NOI（Cap Rate 倒算），其余为 2026E EBITDA，均为测算。分派率口径见柱下标注，不完全可比。</div>';
+  '</div><div class="src-note">机构间 REITs 评估值与 EBITDA 未公开披露，以上倍数仅公募；润泽扩募 EV/EBITDA 为 2027E NOI（Cap Rate 倒算），其余为 2026E EBITDA，均为测算。每 MW 估值 = 评估值 ÷ 设计 IT 负载（招募书机柜总功率），润泽为包电模式、万国为不包电，口径有差异。分派率口径见柱下标注，不完全可比。</div>';
 }
 function chartsSection(c){
   if(!c)return '';
@@ -239,10 +242,10 @@ function render(d){
     d.private_reits.map(function(r){
       return '<tr><td>'+esc(r.name)+(r.url?'<br>'+link(r.url,'挂牌信息'):'')+'</td><td>'+esc(r.originator)+'</td><td>'+esc(r.assets)+'</td><td>'+statusBadge(r.status,r.status_level)+'</td><td>'+esc(r.size)+'</td><td>'+esc(r.notes)+'</td><td class="code">'+esc(r.source)+'</td></tr>';
     }).join('')+'</tbody></table></div></section>';
-  html+='<section id="valuation"><h2>估值与倍数对比</h2><div class="tablewrap"><table><thead><tr><th>项目</th><th>评估值</th><th>募集</th><th>募集/估值</th><th>EV/EBITDA</th><th>Cap Rate</th><th>折现率</th><th>预计分派率</th></tr></thead><tbody>'+
+  html+='<section id="valuation"><h2>估值与倍数对比</h2><div class="tablewrap"><table><thead><tr><th>项目</th><th>评估值</th><th>募集</th><th>募集/估值</th><th>EV/EBITDA</th><th>每 MW 估值</th><th>Cap Rate</th><th>折现率</th><th>预计分派率</th></tr></thead><tbody>'+
     d.valuation_compare.map(function(r){
-      return '<tr><td>'+esc(r.deal)+'</td><td>'+esc(r.valuation)+'</td><td>'+esc(r.raise)+'</td><td>'+esc(r.raise_to_val)+'</td><td>'+esc(r.ev_ebitda||'—')+'</td><td>'+esc(r.cap_rate)+'</td><td>'+esc(r.discount)+'</td><td>'+esc(r.distribution)+'</td></tr>';
-    }).join('')+'</tbody></table></div><div class="src-note">注：募集/估值比、EV/EBITDA 等为按公开数据推算，标注「测算」；分派率口径见各行说明。</div></section>';
+      return '<tr><td>'+esc(r.deal)+'</td><td>'+esc(r.valuation)+'</td><td>'+esc(r.raise)+'</td><td>'+esc(r.raise_to_val)+'</td><td>'+esc(r.ev_ebitda||'—')+'</td><td>'+esc(r.per_mw||'—')+'</td><td>'+esc(r.cap_rate)+'</td><td>'+esc(r.discount)+'</td><td>'+esc(r.distribution)+'</td></tr>';
+    }).join('')+'</tbody></table></div><div class="src-note">注：募集/估值比、EV/EBITDA、每 MW 估值等为按公开数据推算，标注「测算」；每 MW 估值 = 评估值 ÷ 设计 IT 负载；分派率口径见各行说明。</div></section>';
   html+='<section id="watch"><h2>储备 / 关注项目</h2>'+d.watchlist.map(function(x){
     return '<div class="card"><div class="deal-head"><span class="deal-name">'+esc(x.name)+'</span><span class="badge gray">'+esc(x.status)+'</span></div><div class="hl-text">'+esc(x.detail)+'</div><div class="hl-src">来源：'+esc(x.source)+(x.url?' · '+link(x.url,'查看'):'')+'</div></div>';
   }).join('')+'</section>';
