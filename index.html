@@ -132,7 +132,7 @@ footer{margin-top:28px;font-size:12px;color:var(--sub);border-top:1px solid var(
   </header>
   <nav>
     <a href="#overview">总览</a>
-    <a href="#weekly">最新焦点</a>
+    <a href="#weekly">最新进展</a>
     <a href="#charts">估值图表</a>
     <a href="#public">公募 REITs</a>
     <a href="#private">机构间 REITs</a>
@@ -145,7 +145,7 @@ footer{margin-top:28px;font-size:12px;color:var(--sub);border-top:1px solid var(
   <footer id="footer"></footer>
 </div>
 <script>
-var PAGE_BUILD='4'; // 与 data.json meta.page_build 同步；不一致时自动刷新，防旧缓存页显示占位符
+var PAGE_BUILD='5'; // 与 data.json meta.page_build 同步；不一致时自动刷新，防旧缓存页显示占位符
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function link(url,label){return url?'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label||'原文')+'</a>':'';}
 function statusBadge(text,level){
@@ -350,7 +350,7 @@ function render(d){
   '</section>';
   var w=d.weekly&&d.weekly[0];
   if(w){
-    html+='<section id="weekly"><h2>最新焦点</h2><div class="card">'+w.highlights.map(hlItem).join('')+'</div></section>';
+    html+='<section id="weekly"><h2>最新进展</h2><div class="card">'+w.highlights.map(hlItem).join('')+'</div></section>';
   }
   html+=chartsSection(d.charts);
   html+='<section id="public"><h2>公募 REITs（'+d.public_reits.length+' 单）</h2>'+d.public_reits.map(dealCard).join('')+'</section>';
