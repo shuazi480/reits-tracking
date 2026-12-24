@@ -191,7 +191,7 @@ function metricCharts(c){
     '<div class="panel"><h3>EV/EBITDA（x）</h3>'+vcols(ev,16,'var(--amber)','x')+'</div>'+
     '<div class="panel"><h3>募集 / 评估值（x）</h3>'+vcols(prem,1.5,'var(--rose)','x')+'</div>'+
     '<div class="panel"><h3>预计现金分派率（%）</h3>'+vcols(dist,8,'var(--green)','%')+'</div>'+
-  '</div><div class="src-note">机构间 REITs 评估值与 EBITDA 未公开披露，以上倍数仅公募；润泽扩募 EV/EBITDA 为 2027E NOI（Cap Rate 倒算），其余为 2026E EBITDA，均为测算。每 MW 估值 = 评估值 ÷ 设计 IT 负载（招募书机柜总功率），润泽为包电模式、万国为不包电，口径有差异。分派率口径见柱下标注，不完全可比。</div>';
+  '</div><div class="src-note">以上已列倍数为公募 REITs。机构间 REITs 的资产估值见计划说明书、NOI/EBITDA 见评级报告/现金流测算（可推算 EV/EBITDA），具体倍数待从原文提取后补充。润泽扩募 EV/EBITDA 为 2027E NOI（Cap Rate 倒算），其余为 2026E EBITDA，均为测算。每 MW 估值 = 评估值 ÷ 设计 IT 负载（招募书机柜总功率），润泽为包电模式、万国为不包电，口径有差异。分派率口径见柱下标注，不完全可比。</div>';
 }
 function chartsSection(c){
   if(!c)return '';
@@ -238,10 +238,11 @@ function render(d){
   }
   html+=chartsSection(d.charts);
   html+='<section id="public"><h2>公募 REITs（'+d.public_reits.length+' 单）</h2>'+d.public_reits.map(dealCard).join('')+'</section>';
-  html+='<section id="private"><h2>机构间 REITs · 持有型不动产 ABS（'+d.private_reits.length+' 单）</h2><div class="tablewrap"><table><thead><tr><th>项目</th><th>原始权益人</th><th>底层资产</th><th>状态</th><th>规模</th><th>备注</th><th>来源</th></tr></thead><tbody>'+
+  html+='<section id="private"><h2>机构间 REITs · 持有型不动产 ABS（'+d.private_reits.length+' 单）</h2><div class="tablewrap"><table><thead><tr><th>项目</th><th>原始权益人</th><th>底层资产</th><th>状态</th><th>规模</th><th>资产估值</th><th>备注</th><th>来源</th></tr></thead><tbody>'+
     d.private_reits.map(function(r){
-      return '<tr><td>'+esc(r.name)+(r.url?'<br>'+link(r.url,'挂牌信息'):'')+'</td><td>'+esc(r.originator)+'</td><td>'+esc(r.assets)+'</td><td>'+statusBadge(r.status,r.status_level)+'</td><td>'+esc(r.size)+'</td><td>'+esc(r.notes)+'</td><td class="code">'+esc(r.source)+'</td></tr>';
-    }).join('')+'</tbody></table></div></section>';
+      return '<tr><td>'+esc(r.name)+(r.url?'<br>'+link(r.url,'挂牌信息'):'')+'</td><td>'+esc(r.originator)+'</td><td>'+esc(r.assets)+'</td><td>'+statusBadge(r.status,r.status_level)+'</td><td>'+esc(r.size)+'</td><td>'+esc(r.valuation||'见计划说明书')+'</td><td>'+esc(r.notes)+'</td><td class="code">'+esc(r.source)+'</td></tr>';
+    }).join('')+'</tbody></table></div>'+
+    (d.private_disclosure_note?'<div class="src-note">'+esc(d.private_disclosure_note)+'</div>':'')+'</section>';
   html+='<section id="valuation"><h2>估值与倍数对比</h2><div class="tablewrap"><table><thead><tr><th>项目</th><th>评估值</th><th>募集</th><th>募集/估值</th><th>EV/EBITDA</th><th>每 MW 估值</th><th>Cap Rate</th><th>折现率</th><th>预计分派率</th></tr></thead><tbody>'+
     d.valuation_compare.map(function(r){
       return '<tr><td>'+esc(r.deal)+'</td><td>'+esc(r.valuation)+'</td><td>'+esc(r.raise)+'</td><td>'+esc(r.raise_to_val)+'</td><td>'+esc(r.ev_ebitda||'—')+'</td><td>'+esc(r.per_mw||'—')+'</td><td>'+esc(r.cap_rate)+'</td><td>'+esc(r.discount)+'</td><td>'+esc(r.distribution)+'</td></tr>';

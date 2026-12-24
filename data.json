@@ -10,7 +10,7 @@
     "summary": {
       "overall": "总结：截至 2026-12-24，数据中心 REITs 共 14 单、合计约 581 亿元——9 单已上市/挂牌（实际募集约 228 亿），5 单审核/申报中（拟募约 227.3 亿），另有 2 单公募扩募推进中（拟募 125.37 亿）。",
       "public": "公募 REITs 5 单、约 309 亿元：2 单已上市（实际募集 69 亿）；2 单扩募推进（拟募 125.37 亿，润泽已问询、万国已申报）；3 单首发在路上（拟募 114.78 亿，发改委已推荐至证监会）。已披露评估值 19.33–75.77 亿元；EV/EBITDA 13.52–13.64x（中位数 13.55x），募集/估值 1.02–1.24x（中位数 1.21x），折现率均为 7.75%。每 MW 估值 6,655–9,783 万元/MW（中位数约 9,143 万，测算）：润泽包电模式高于万国不包电约 30–47%。",
-      "private": "机构间 REITs 9 单、约 272 亿元：7 单已挂牌（实际募集约 159 亿）；2 单审核中（拟发 112.5 亿）。评估值/EBITDA 未公开披露，EV/EBITDA 暂缺；已披露发行规模 32–60.4 亿元（4 单）。",
+      "private": "机构间 REITs 9 单、约 272 亿元：7 单已挂牌（实际募集约 159 亿）；2 单审核中（拟发 112.5 亿）。资产估值在计划说明书披露（如世纪乌兰扩募估值 23.41 亿、首发拟发 27.18 亿），NOI/EBITDA 与分派率在评级报告/现金流测算中披露、可推算 EV/EBITDA；本页机构间具体倍数待从原文提取。已披露发行规模 32–60.4 亿元（4 单）。",
       "focus": "本周焦点：万国扩募上市申请提交（12/24）；中金数据机构间 REIT 挂牌（12/17）。"
     }
   },
@@ -219,16 +219,17 @@
     }
   ],
   "private_reits": [
-    {"name": "世纪乌兰数据中心", "originator": "世纪互联", "assets": "乌兰察布智算数据中心", "status": "首发+扩募均已挂牌", "status_level": "listed", "size": "实际约 32 亿（首发 17 + 扩募 15），拟发合计约 50.6 亿", "notes": "首单数据中心机构间 REIT 扩募，险资组团投资", "source": "新闻（交易所挂牌信息可查）"},
-    {"name": "万国数据（首单机构间）", "originator": "万国数据", "assets": "见挂牌文件", "status": "已挂牌", "status_level": "listed", "size": "见挂牌文件", "notes": "数据中心机构间 REIT 首单", "source": "新闻"},
-    {"name": "中金数据", "originator": "中金数据", "assets": "乌兰察布零碳算力基地：数据中心 + 30 万千瓦绿电 + 4.5 万千瓦储能（源网荷储一体化）", "status": "2026-12-17 挂牌", "status_level": "listed", "size": "优先级 A「中金26A」(273442) 36.52 亿元", "notes": "首单源网荷储一体化算电协同项目", "source": "上交所债券平台（已核验）+ 新闻", "url": "https://bond.sse.com.cn/disclosure/info/index.shtml?BONDCODE=273442"},
-    {"name": "世纪互联", "originator": "世纪互联", "assets": "北京项目", "status": "已挂牌", "status_level": "listed", "size": "见挂牌文件", "notes": "世纪互联第 2 单", "source": "新闻"},
-    {"name": "世纪泓源", "originator": "世纪互联", "assets": "太仓项目", "status": "已挂牌", "status_level": "listed", "size": "见挂牌文件", "notes": "世纪互联第 3 单", "source": "新闻"},
-    {"name": "奥飞数据", "originator": "奥飞数据", "assets": "天津武清项目", "status": "已挂牌", "status_level": "listed", "size": "见挂牌文件", "notes": "—", "source": "新闻"},
-    {"name": "有孚网络", "originator": "有孚网络", "assets": "上海临港项目", "status": "已挂牌", "status_level": "listed", "size": "见挂牌文件", "notes": "—", "source": "新闻"},
-    {"name": "中联数据", "originator": "中联数据", "assets": "见申报文件", "status": "已受理", "status_level": "progress", "size": "拟发 60.4 亿元", "notes": "—", "source": "新闻"},
-    {"name": "汇信数据", "originator": "汇信数据", "assets": "见申报文件", "status": "已反馈", "status_level": "progress", "size": "拟发 52.08 亿元", "notes": "—", "source": "新闻"}
+    {"name": "世纪乌兰数据中心", "originator": "世纪互联", "assets": "乌兰察布智算数据中心", "status": "首发+扩募均已挂牌", "status_level": "listed", "size": "实际约 32 亿（首发约 17 + 扩募 15）", "valuation": "首发拟发 27.18 亿 / 实际约 17 亿；扩募资产估值 23.41 亿 / 实际发行 15 亿（2026-11-18）", "notes": "首单数据中心机构间 REIT 扩募，险资组团投资；估值见计划说明书", "source": "计划说明书/新闻（扩募估值 23.41 亿已核）", "url": "https://bond.sse.com.cn/disclosure/info/index.shtml?BONDCODE=267786"},
+    {"name": "万国数据（首单机构间）", "originator": "万国数据", "assets": "见挂牌文件", "status": "已挂牌", "status_level": "listed", "size": "见挂牌文件", "valuation": "见计划说明书", "notes": "数据中心机构间 REIT 首单", "source": "新闻"},
+    {"name": "中金数据", "originator": "中金数据", "assets": "乌兰察布零碳算力基地：数据中心 + 30 万千瓦绿电 + 4.5 万千瓦储能（源网荷储一体化）", "status": "2026-12-17 挂牌", "status_level": "listed", "size": "优先级 A「中金26A」(273442) 36.52 亿元", "valuation": "资产估值见计划说明书（36.52 亿为优先级 A 发行额，非整体估值）", "notes": "首单源网荷储一体化算电协同项目", "source": "上交所债券平台（已核验）+ 新闻", "url": "https://bond.sse.com.cn/disclosure/info/index.shtml?BONDCODE=273442"},
+    {"name": "世纪互联", "originator": "世纪互联", "assets": "北京项目", "status": "已挂牌", "status_level": "listed", "size": "见挂牌文件", "valuation": "见计划说明书", "notes": "世纪互联第 2 单", "source": "新闻"},
+    {"name": "世纪泓源", "originator": "世纪互联", "assets": "太仓项目", "status": "已挂牌", "status_level": "listed", "size": "见挂牌文件", "valuation": "见计划说明书", "notes": "世纪互联第 3 单", "source": "新闻"},
+    {"name": "奥飞数据", "originator": "奥飞数据", "assets": "天津武清项目", "status": "已挂牌", "status_level": "listed", "size": "见挂牌文件", "valuation": "见计划说明书", "notes": "—", "source": "新闻"},
+    {"name": "有孚网络", "originator": "有孚网络", "assets": "上海临港项目", "status": "已挂牌", "status_level": "listed", "size": "见挂牌文件", "valuation": "见计划说明书", "notes": "—", "source": "新闻"},
+    {"name": "中联数据", "originator": "中联数据", "assets": "见申报文件", "status": "已受理", "status_level": "progress", "size": "拟发 60.4 亿元", "valuation": "见计划说明书（申报稿）", "notes": "—", "source": "新闻"},
+    {"name": "汇信数据", "originator": "汇信数据", "assets": "见申报文件", "status": "已反馈", "status_level": "progress", "size": "拟发 52.08 亿元", "valuation": "见计划说明书（申报稿）", "notes": "—", "source": "新闻"}
   ],
+  "private_disclosure_note": "机构间 REITs（持有型不动产 ABS）的资产估值在《计划说明书》/《招募说明书》中披露（如世纪乌兰扩募资产估值 23.41 亿元）；NOI/EBITDA、可供分配现金流与分派率在《评级报告》《现金流测算报告》中披露，可据此推算 EV/EBITDA。注意：上交所债券平台可查询的公告接口（BS_ZQ_GGLL）不索引 ABS 披露文件，需直接查阅计划说明书/评级报告 PDF 原文。本页机构间具体倍数待从原文提取后补充。",
   "watchlist": [
     {
       "name": "远景星河基地（远景科技集团）",
