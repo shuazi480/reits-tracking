@@ -57,6 +57,19 @@ h3{font-size:14px;color:var(--sub);font-weight:600;margin-bottom:10px}
 .vchart{display:flex;gap:10px;align-items:flex-end;padding-top:4px}
 .vcol{flex:1;min-width:60px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
 .vval{font-size:12.5px;font-weight:700;margin-bottom:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.multiple-chart{grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr))}
+.multiple-chart .vcol{min-width:66px}
+@media(max-width:560px){
+  .multiple-chart .vchart{gap:5px}
+  .multiple-chart .vcol{min-width:53px}
+  .multiple-chart .vlab{height:64px;overflow:visible}
+  .multiple-chart .vval{font-size:11px}
+}
+.multiple-chart .vlab{height:58px;line-height:1.4}
+.multiple-chart .vlab small{font-size:10.5px}
+.metric-details summary{cursor:pointer;font-size:13px;font-weight:600;margin:12px 0 8px}
+.metric-details td:nth-child(-n+3){white-space:nowrap}
+.metric-details td:last-child{min-width:145px}
 .vbar{width:70%;max-width:56px;border-radius:4px 4px 0 0}
 .vbar.ghostbar{height:6px;border:1px dashed var(--line);background:transparent}
 .vlab{margin-top:6px;height:44px;text-align:center;font-size:11px;color:var(--sub);line-height:1.35;overflow:hidden}
@@ -164,7 +177,7 @@ function vcols(items,max,color,unit){
     else{
       var h=Math.max(4,it.v/max*H);
       var op=it.faded?'opacity:.45;':'';
-      bar='<div class="vval">'+fmt(it.v)+unit+'</div><div class="vbar" style="height:'+h+'px;background:'+color+';'+op+'"></div>';
+      bar='<div class="vval">'+(it.approx?'≈':'')+fmt(it.v)+unit+'</div><div class="vbar" style="height:'+h+'px;background:'+(it.color||color)+';'+op+'"></div>';
     }
     return '<div class="vcol">'+bar+'<div class="vlab"><b>'+esc(it.label)+'</b><small>'+esc(it.sub||'')+'</small></div></div>';
   }).join('')+'</div></div>';
@@ -179,19 +192,59 @@ function sizeCharts(c){
     '<div class="panel"><h3>机构间 REITs · 发行规模（亿元）</h3>'+vcols(mk(c.size_private),max,'var(--amber)','')+note+'</div>'+
   '</div><div class="src-note">两图共用同一刻度，可跨类别直接比高低；机构间其余 5 单规模见挂牌文件（9 单合计约 272 亿，新闻盘点口径）。</div>';
 }
+function metricDetails(c){
+  var rows=c.multiples.map(function(m){
+    var assets=c.per_mw.filter(function(x){return x.deal===m.label;});
+    var inputs=m.valuation_yi+' 亿 ÷ '+m.ebitda_yi+' 亿（'+m.ev_basis+'）';
+    var power=assets.map(function(x){return esc(x.label)+' · '+x.valuation_yi+' 亿 ÷ '+x.mw+' MW';});
+    var values=assets.map(function(x){return (assets.length>1?esc(x.label)+' ':'')+x.value_wan;});
+    if(assets.length>1){
+      var total=assets.reduce(function(sum,x){return sum+x.mw;},0);
+      values.push('合计 '+Math.round(m.valuation_yi*10000/total));
+      power.push('合计 '+m.valuation_yi+' 亿 ÷ '+Number(total.toFixed(5))+' MW');
+    }
+    return '<tr><td>公募 · '+esc(m.label)+'</td><td>'+m.ev_ebitda+'x</td><td>'+values.join('<br>')+'</td><td>'+esc(inputs)+'<br>'+power.join('<br>')+'</td><td>'+
+      link(m.source+'#page='+m.page,'招募书 PDF 第 '+m.page+' 页')+'</td></tr>';
+  });
+  c.pending_public.forEach(function(deal){
+    rows.push('<tr><td>公募 · '+esc(deal.label)+'</td><td>—</td><td>—</td><td>'+esc(deal.note)+'</td><td>'+link(deal.url,'申报进展')+'</td></tr>');
+  });
+  c.private_metrics.forEach(function(r){
+    var refs=Object.keys(r.sources).map(function(k){return link(r.sources[k],k);});
+    var inputs=r.valuation_yi?r.valuation_yi+' 亿'+(r.mw?' ÷ 约 '+r.mw+' MW':'')+'。':'';
+    rows.push('<tr><td>机构间 · '+esc(r.label)+'</td><td>'+(r.ev_ebitda?'约 '+r.ev_ebitda+'x':'—')+
+      '</td><td>'+(r.value_wan?'约 '+r.value_wan:'—')+'</td><td>'+esc(inputs+r.note)+'</td><td>'+refs.join('<br>')+'</td></tr>');
+  });
+  return '<details class="metric-details" id="metric-details"><summary>查看各项目的计算依据、来源和缺失数据</summary>'+
+    '<div class="tablewrap"><table><thead><tr><th>项目</th><th>EV/EBITDA</th><th>万元/MW</th><th>计算依据与缺项（金额单位为人民币亿元）</th><th>来源</th></tr></thead><tbody>'+
+    rows.join('')+'</tbody></table></div></details>';
+}
 function metricCharts(c){
   var val=(c.valuation||[]).map(function(r){return {label:r.label,sub:r.sub,v:r.value_yi};});
-  var ev=(c.multiples||[]).map(function(m){return {label:m.label,sub:m.ev_basis,v:m.ev_ebitda};});
+  var ev=(c.multiples||[]).map(function(m){return {label:m.label.split(' · ')[0],sub:m.ev_basis,v:m.ev_ebitda};});
   var prem=(c.multiples||[]).map(function(m){return {label:m.label,sub:'募集 ÷ 评估值',v:m.premium};});
   var dist=(c.distribution||[]).map(function(x){return {label:x.label,sub:x.basis,v:x.rate};});
-  var pmw=(c.per_mw||[]).map(function(x){return {label:x.label,sub:x.sub,v:x.value_wan};});
+  var pmw=(c.per_mw||[]).map(function(x){return {label:x.label,sub:x.mw?fmt(x.mw)+' MW':x.sub,v:x.value_wan};});
+  var pair=c.paired_ev;
+  c.private_metrics.forEach(function(r){
+    if(r.ev_ebitda!=null)ev.push({label:r.label,sub:r.basis,v:r.ev_ebitda,approx:true,color:'var(--accent)'});
+    if(r.value_wan!=null)pmw.push({label:r.label,sub:'约 '+r.mw+' MW',v:r.value_wan,approx:true,color:'var(--accent)'});
+  });
+  ev.sort(function(a,b){return b.v-a.v;});
+  pmw.sort(function(a,b){return b.v-a.v;});
   return '<div class="panels">'+
     '<div class="panel"><h3>项目评估值（亿元）</h3>'+vcols(val,80,'var(--accent)','')+'</div>'+
-    '<div class="panel"><h3>每 MW 估值（万元/MW）</h3>'+vcols(pmw,10000,'var(--violet)','')+'</div>'+
-    '<div class="panel"><h3>EV/EBITDA（x）</h3>'+vcols(ev,16,'var(--amber)','x')+'</div>'+
     '<div class="panel"><h3>募集 / 评估值（x）</h3>'+vcols(prem,1.5,'var(--rose)','x')+'</div>'+
     '<div class="panel"><h3>预计现金分派率（%）</h3>'+vcols(dist,8,'var(--green)','%')+'</div>'+
-  '</div><div class="src-note">以上已列倍数为公募 REITs。机构间 REITs 的资产估值见计划说明书、NOI/EBITDA 见评级报告/现金流测算（可推算 EV/EBITDA），具体倍数待从原文提取后补充。润泽扩募 EV/EBITDA 为 2027E NOI（Cap Rate 倒算），其余为 2026E EBITDA，均为测算。每 MW 估值 = 评估值 ÷ 设计 IT 负载（招募书机柜总功率），润泽为包电模式、万国为不包电，口径有差异。分派率口径见柱下标注，不完全可比。</div>';
+  '</div><div class="src-note">分派率口径见柱下标注，不完全可比。</div>'+
+  '<div class="sec-sub">公募与机构间 · EV/EBITDA 和每 MW 估值</div>'+
+  '<div class="panels multiple-chart">'+
+    '<div class="panel"><h3>EV/EBITDA（x）</h3>'+vcols(ev,16,'var(--amber)','x')+
+      '<div class="src-note">橙色为公募，以项目评估值作为 EV，除以预测 EBITDA。扩募仅计新增资产。蓝色为机构间交易倍数，预测期间和费用口径有差异。</div>'+
+      '<div class="src-note">'+esc(pair.label)+'两单的 EV/EBITDA '+link(pair.source,pair.range)+'。公司只披露区间，单项倍数未入图。</div></div>'+
+    '<div class="panel"><h3>每 MW 估值（万元/MW）</h3>'+vcols(pmw,10000,'var(--violet)','')+
+      '<div class="src-note">评估值（万元）÷ IT 功率（MW）。紫色为公募设计负载，润泽包电、万国不包电。蓝色为机构间估算，太仓采用在运营容量，乌兰扩募采用可签约功率。不同口径仅供参考。</div></div>'+
+  '</div>'+metricDetails(c);
 }
 function chartsSection(c){
   if(!c)return '';

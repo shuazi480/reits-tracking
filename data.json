@@ -9,8 +9,8 @@
     "methodology": "以国家发改委、沪深交易所官方披露为准；新闻信息仅作补充并标注来源、交叉核验。估值与倍数取自招募说明书/评估报告，推算值标注「测算」。",
     "summary": {
       "overall": "总结：截至 2026-12-24，数据中心 REITs 共 14 单、合计约 581 亿元——9 单已上市/挂牌（实际募集约 228 亿），5 单审核/申报中（拟募约 227.3 亿），另有 2 单公募扩募推进中（拟募 125.37 亿）。",
-      "public": "公募 REITs 5 单、约 309 亿元：2 单已上市（实际募集 69 亿）；2 单扩募推进（拟募 125.37 亿，润泽已问询、万国已申报）；3 单首发在路上（拟募 114.78 亿，发改委已推荐至证监会）。已披露评估值 19.33–75.77 亿元；EV/EBITDA 13.52–13.64x（中位数 13.55x），募集/估值 1.02–1.24x（中位数 1.21x），折现率均为 7.75%。每 MW 估值 6,655–9,783 万元/MW（中位数约 9,143 万，测算）：润泽包电模式高于万国不包电约 30–47%。",
-      "private": "机构间 REITs 9 单、约 272 亿元：7 单已挂牌（实际募集约 159 亿）；2 单审核中（拟发 112.5 亿）。资产估值在计划说明书披露（如世纪乌兰扩募估值 23.41 亿、首发拟发 27.18 亿），NOI/EBITDA 与分派率在评级报告/现金流测算中披露、可推算 EV/EBITDA；本页机构间具体倍数待从原文提取。已披露发行规模 32–60.4 亿元（4 单）。",
+      "public": "公募 REITs 5 单、约 309 亿元：2 单已上市（实际募集 69 亿）；2 单扩募推进（拟募 125.37 亿，润泽已问询、万国已申报）；3 单首发在路上（拟募 114.78 亿，发改委已推荐至证监会）。已披露评估值 19.33–75.77 亿元；EV/EBITDA 13.55–14.67x（中位数 13.64x），募集/估值 1.02–1.24x（中位数 1.21x），折现率均为 7.75%。每 MW 估值 6,655–9,783 万元/MW（中位数约 9,143 万，测算）：润泽包电模式高于万国不包电约 30–47%。",
+      "private": "机构间 REITs 9 单、约 272 亿元：7 单已挂牌（实际募集约 159 亿）；2 单审核中（拟发 112.5 亿）。万国首单 EV/EBITDA 约 13.3x、世纪互联绿色 ABS 约 13x；世纪泓源和世纪乌兰扩募每 MW 估值分别约 3,829 万和 3,164 万元（测算）。已披露发行规模 32–60.4 亿元（4 单）。",
       "focus": "本周焦点：万国扩募上市申请提交（12/24）；中金数据机构间 REIT 挂牌（12/17）。"
     }
   },
@@ -25,7 +25,7 @@
     "actual_raise_yi": 228,
     "planned_raise_yi": 352.7,
     "valuation_range_yi": [19.33, 75.77],
-    "ev_ebitda": {"min": 13.52, "max": 13.64, "median": 13.55, "note": "2026E/2027E · 评估值口径 · 测算 · 样本 3 单（均为公募）"},
+    "ev_ebitda": {"min": 13.55, "max": 14.67, "median": 13.64, "note": "2026E/2027E · 评估值口径 · 测算 · 样本 3 单（均为公募）"},
     "premium": {"min": 1.02, "max": 1.24, "median": 1.21, "note": "募集/评估值 · 测算"},
     "cap_rate_range": "7.36%–7.43%（2027E）",
     "discount_rate": "7.75%",
@@ -53,20 +53,39 @@
       {"label": "万国首发", "sub": "昆山 · 2025-03", "value_yi": 19.33}
     ],
     "multiples": [
-      {"label": "润泽首发 · A-18", "ev_ebitda": 13.55, "ev_basis": "2026E EBITDA 2.75亿", "premium": 1.21},
-      {"label": "万国首发 · 昆山花桥", "ev_ebitda": 13.64, "ev_basis": "2026E EBITDA 1.42亿", "premium": 1.24},
-      {"label": "润泽扩募 · A-7/A-8", "ev_ebitda": 13.52, "ev_basis": "2027E NOI · Cap Rate 倒算", "premium": 1.02}
+      {"label": "润泽首发 · A-18", "ev_ebitda": 13.55, "ev_basis": "2026E EBITDA", "premium": 1.21, "valuation_yi": 37.25, "ebitda_yi": 2.749042, "page": 266, "source": "https://reportdocs.static.szse.cn/UpFiles/reitsinfodisc/REITS_70EA3CF8738546A89D4CAE348C06B149.pdf"},
+      {"label": "万国首发 · 昆山花桥", "ev_ebitda": 13.64, "ev_basis": "2026E EBITDA", "premium": 1.24, "valuation_yi": 19.33, "ebitda_yi": 1.417555, "page": 279, "source": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-06-26/508060_20250626_AIVI.pdf"},
+      {"label": "润泽扩募 · A-7/A-8", "ev_ebitda": 14.67, "ev_basis": "2027E EBITDA", "premium": 1.02, "valuation_yi": 75.77, "ebitda_yi": 5.163886899, "page": 307, "source": "https://reportdocs.static.szse.cn/UpFiles/reitsinfodisc/REITS_DB609BD7A6A24841B4098E11F6D315EF.pdf"}
     ],
+    "pending_public": [
+      {"label": "万国扩募 · 廊坊曙成", "note": "设计功率 106.08 MW，缺资产评估值及预测 EBITDA。", "url": "https://finance.eastmoney.com/a/202612243963225998.html"},
+      {"label": "中联数据 REIT（拟）", "note": "缺评估值、预测 EBITDA 和对应 IT 功率。", "url": "https://longbridge.com/zh-CN/topics/45828071"},
+      {"label": "奥飞数据 REIT（拟）", "note": "缺评估值、预测 EBITDA 和对应 IT 功率。", "url": "https://longbridge.com/zh-CN/topics/45828071"},
+      {"label": "江天数科 REIT（拟）", "note": "缺评估值、预测 EBITDA 和对应 IT 功率。", "url": "https://longbridge.com/zh-CN/topics/45828071"}
+    ],
+    "private_metrics": [
+      {"label": "万国数据", "ev_yi": 29.2, "ebitda_yi": 2.2, "basis": "稳定期预测", "note": "企业价值 29.2 亿 ÷ 稳定期预测 EBITDA 2.20 亿。缺入池资产合计 IT 功率。", "sources": {"万国 2Q25 第18页": "https://investors.gds-services.com/system/files-encrypted/nasdaq_kms/assets/2025/08/20/5-10-06/GDS%202Q25%20Earnings%20Presentation%200820.pdf#page=18"}, "ev_ebitda": 13.3},
+      {"label": "世纪互联", "ev_ebitda": 13, "basis": "绿色 ABS", "note": "绿色 ABS，公司披露约 13 倍，缺对应 IT 功率。", "sources": {"世纪互联 4Q25 第18页": "https://ir.vnet.com/static-files/2e2a7a29-8cdd-4dfc-a3d7-02ca67a4ae1d#page=18"}},
+      {"label": "世纪乌兰首发", "note": "27.18 亿元为首发拟发行额，未用于估值计算。缺同口径资产估值、IT 功率和单项 EBITDA。", "sources": {"中国金融信息网 · 拟发行额": "https://m.cnfin.com/kx/zixun/20260120/4368148_1.html"}},
+      {"label": "世纪泓源", "valuation_yi": 80.41, "mw": 210, "basis": "在运营", "note": "按太仓项目在运营 IT 容量估算，入池边界待核。", "sources": {"德恒 · 评估值": "https://www.dehenglaw.com/CN/newscontent/0006/037128/2.aspx?MID=0876", "世纪互联 · 容量": "https://www.vnet.com/portal/article/index/cid/14/id/965.html"}, "value_wan": 3829},
+      {"label": "世纪乌兰扩募", "valuation_yi": 23.41, "mw": 74, "basis": "可签约", "note": "新增资产可签约 IT 功率约 74 MW。管理层称估值超过 13 倍，未指明分母。", "sources": {"世纪互联 · 扩募": "https://www.vnet.com/portal/article/index/cid/14/id/1106.html", "3Q26 第10页": "https://21vianetgroupinc.gcs-web.com/static-files/38c0f8a5-893e-46a5-a2a5-0544a0885fe9#page=10"}, "value_wan": 3164},
+      {"label": "中金数据", "note": "IT 容量 230.31 MW，缺对应数据中心的独立估值与 EBITDA。", "sources": {"中国金融信息网": "https://www.cnfin.com/zs-lb/detail/20261113/4495569_1.html"}},
+      {"label": "奥飞数据", "note": "天津武清已发行，缺项目评估值、EBITDA 和对应 IT 功率。", "sources": {"完成公告": "https://static.cninfo.com.cn/finalpage/2026-08-17/1225478069.PDF#page=1"}},
+      {"label": "有孚网络", "note": "已核发行信息，缺入池资产评估值、EBITDA 和对应 IT 功率。", "sources": {"发行报道": "https://finance.sina.cn/2026-03-09/detail-inhqksxn6991340.d.html?wm=3049_0015"}},
+      {"label": "中联数据", "note": "申报规模已知，缺入池资产评估值、EBITDA 和对应 IT 功率。", "sources": {"申报报道": "https://longbridge.com/zh-CN/topics/45828071"}},
+      {"label": "汇信数据", "note": "申报规模已知，缺入池资产评估值、EBITDA 和对应 IT 功率。", "sources": {"申报报道": "https://longbridge.com/zh-CN/topics/45828071"}}
+    ],
+    "paired_ev": {"label": "世纪乌兰首发、世纪泓源", "range": "约 13–14x", "source": "https://ir.vnet.com/static-files/269d26a9-7e1c-4313-bd7d-cc1d0b330fe0#page=6"},
     "distribution": [
       {"label": "润泽首发", "rate": 6.77, "basis": "2026E · 评估净值口径（测算）"},
       {"label": "万国首发", "rate": 6.46, "basis": "2026E · 评估净值口径（测算）"},
       {"label": "润泽扩募", "rate": 5.39, "basis": "2027E · 拟募口径（招募书）"}
     ],
     "per_mw": [
-      {"label": "润泽 A-8", "sub": "扩募 · 39.11 MW", "value_wan": 9783, "mw": 39.107, "valuation_yi": 38.26},
-      {"label": "润泽 A-7", "sub": "扩募 · 39.37 MW", "value_wan": 9527, "mw": 39.371, "valuation_yi": 37.51},
-      {"label": "润泽 A-18", "sub": "首发 · 42.53 MW", "value_wan": 8758, "mw": 42.531, "valuation_yi": 37.25},
-      {"label": "万国昆山", "sub": "首发 · 29.04 MW", "value_wan": 6655, "mw": 29.044, "valuation_yi": 19.33}
+      {"label": "润泽 A-8", "sub": "扩募 · 39.11 MW", "value_wan": 9783, "mw": 39.1072, "valuation_yi": 38.26, "deal": "润泽扩募 · A-7/A-8"},
+      {"label": "润泽 A-7", "sub": "扩募 · 39.37 MW", "value_wan": 9527, "mw": 39.37142, "valuation_yi": 37.51, "deal": "润泽扩募 · A-7/A-8"},
+      {"label": "润泽 A-18", "sub": "首发 · 42.53 MW", "value_wan": 8758, "mw": 42.53084, "valuation_yi": 37.25, "deal": "润泽首发 · A-18"},
+      {"label": "万国昆山", "sub": "首发 · 29.04 MW", "value_wan": 6655, "mw": 29.044, "valuation_yi": 19.33, "deal": "万国首发 · 昆山花桥"}
     ]
   },
   "weekly": [
@@ -118,10 +137,10 @@
       "listed": "2025-08",
       "raise": "首发实际募集 45 亿元（10 亿份）",
       "assets": "首发：润泽（廊坊）国际信息港 A-18 数据中心（2020-12 投运，整租给中国电信北京分公司，包电模式；5,897 机柜 / 设计 IT 负载 42.53 MW）；扩募拟购：同园区 A-7（2021-04 投运，5,861 机柜 / 39.37 MW）、A-8（2022-05 投运，5,950 机柜 / 39.11 MW）",
-      "valuation": "A-18 评估值 37.25 亿元（2025-03-31，收益法，折现率 7.75%，较账面 6.30 亿增值约 4.9 倍）；EV/EBITDA ≈ 13.55x（2026E EBITDA 2.75 亿，测算）；每 MW 估值 ≈ 8,758 万元/MW（测算）",
+      "valuation": "A-18 评估值 37.25 亿元（2025-03-31，收益法，折现率 7.75%，较账面 6.30 亿增值约 4.9 倍）；EV/EBITDA ≈ 13.55x（2026E EBITDA 2.749042 亿，测算）；每 MW 估值 ≈ 8,758 万元/MW（测算）",
       "distribution": "首发预计现金分派率 7.71%（2025/4-12 年化，评估净值口径）；2026E 约 6.77%（同口径，测算）",
       "expansion_plan": "76.97 亿元",
-      "expansion_valuation": "75.77 亿元（A-7 37.51 亿 + A-8 38.26 亿，2026-03-31）；2027E Cap Rate 7.36%/7.43%，折现率 7.75%；预计分派率 5.78%（2026/4-12 年化）/5.39%（2027E）；每 MW 估值 A-7 ≈ 9,527 / A-8 ≈ 9,783 万元/MW（合计 ≈ 9,655 万，测算）",
+      "expansion_valuation": "75.77 亿元（A-7 37.51 亿 + A-8 38.26 亿，2026-03-31）；EV/EBITDA ≈ 14.67x（2027E 新增资产，测算）；2027E Cap Rate 7.36%/7.43%，折现率 7.75%；预计分派率 5.78%（2026/4-12 年化）/5.39%（2027E）；每 MW 估值 A-7 ≈ 9,527 / A-8 ≈ 9,783 万元/MW（合计 ≈ 9,655 万，测算）",
       "expansion_progress": "深交所审核状态「已问询」（2026-07-16 受理，2026-08-10 出具问询函并更新）；2026-07-16 披露扩募招募说明书（草案）；回收资金拟投向润泽人工智能应用中心、润泽智算中心、惠州国际信息港一期升级改造",
       "latest": "扩募审核问询中",
       "links": [
@@ -143,7 +162,7 @@
       "listed": "2025-08-08（基金合同生效 2025-07-18）",
       "raise": "首发实际募集 24 亿元（8 亿份 × 3.000 元/份，证监许可〔2025〕1254 号）",
       "assets": "首发：昆山花桥数据中心（国金数据中心，4,192 机柜 / 设计 IT 负载 29.04 MW，7kW×4,072 + 4.5kW×120，不包电模式；一号楼计费机柜 2,010 + 二号楼 1,912）；扩募拟购：廊坊曙成数据中心（廊坊龙河高新开发区）",
-      "valuation": "昆山花桥评估值 19.33 亿元（2025-03-31，收益法，折现率 7.75%）；EV/EBITDA ≈ 13.64x（2026E EBITDA 1.42 亿，测算）；每 MW 估值 ≈ 6,655 万元/MW（测算）",
+      "valuation": "昆山花桥评估值 19.33 亿元（2025-03-31，收益法，折现率 7.75%）；EV/EBITDA ≈ 13.64x（2026E EBITDA 1.417555 亿，测算）；每 MW 估值 ≈ 6,655 万元/MW（测算）",
       "distribution": "招募书预计现金分派率 6.05%（2025/4-12 年化）/6.20%（2026E），按拟募 20.14 亿口径；按实际募集 24 亿折算约 5.1%/5.2%（测算）；2026E 评估净值口径约 6.46%（测算）",
       "expansion_plan": "48.4 亿元",
       "expansion_valuation": "待披露（扩募招募说明书尚未发布）",
@@ -229,7 +248,7 @@
     {"name": "中联数据", "originator": "中联数据", "assets": "见申报文件", "status": "已受理", "status_level": "progress", "size": "拟发 60.4 亿元", "valuation": "见计划说明书（申报稿）", "notes": "—", "source": "新闻"},
     {"name": "汇信数据", "originator": "汇信数据", "assets": "见申报文件", "status": "已反馈", "status_level": "progress", "size": "拟发 52.08 亿元", "valuation": "见计划说明书（申报稿）", "notes": "—", "source": "新闻"}
   ],
-  "private_disclosure_note": "机构间 REITs（持有型不动产 ABS）的资产估值在《计划说明书》/《招募说明书》中披露（如世纪乌兰扩募资产估值 23.41 亿元）；NOI/EBITDA、可供分配现金流与分派率在《评级报告》《现金流测算报告》中披露，可据此推算 EV/EBITDA。注意：上交所债券平台可查询的公告接口（BS_ZQ_GGLL）不索引 ABS 披露文件，需直接查阅计划说明书/评级报告 PDF 原文。本页机构间具体倍数待从原文提取后补充。",
+  "private_disclosure_note": "机构间 REITs（持有型不动产 ABS）的资产估值在《计划说明书》/《招募说明书》中披露（如世纪乌兰扩募资产估值 23.41 亿元）；NOI/EBITDA、可供分配现金流与分派率在《评级报告》《现金流测算报告》中披露，可据此推算 EV/EBITDA。注意：上交所债券平台可查询的公告接口（BS_ZQ_GGLL）不索引 ABS 披露文件，需直接查阅计划说明书/评级报告 PDF 原文。机构间交易倍数与每 MW 估值的来源及缺项见图表下方明细。",
   "watchlist": [
     {
       "name": "远景星河基地（远景科技集团）",
@@ -262,7 +281,7 @@
   ],
   "valuation_compare": [
     {"deal": "润泽首发 · A-18", "valuation": "37.25 亿（2025-03-31）", "raise": "45 亿（实际）", "raise_to_val": "≈1.21x（测算）", "ev_ebitda": "≈13.55x（2026E，测算）", "per_mw": "≈8,758 万/MW（42.53 MW，测算）", "cap_rate": "—", "discount": "7.75%", "distribution": "7.71%（2025/4-12 年化，评估净值口径）；2026E 6.77%（测算）"},
-    {"deal": "润泽扩募 · A-7/A-8", "valuation": "75.77 亿（2026-03-31）", "raise": "76.97 亿（拟）", "raise_to_val": "≈1.02x（测算）", "ev_ebitda": "≈13.52x（2027E NOI，Cap Rate 倒算）", "per_mw": "≈9,655 万/MW（78.48 MW 合计；A-7 9,527 / A-8 9,783，测算）", "cap_rate": "7.36% / 7.43%（2027E）", "discount": "7.75%", "distribution": "5.78%（2026/4-12 年化）/ 5.39%（2027E）"},
+    {"deal": "润泽扩募 · A-7/A-8", "valuation": "75.77 亿（2026-03-31）", "raise": "76.97 亿（拟）", "raise_to_val": "≈1.02x（测算）", "ev_ebitda": "≈14.67x（2027E 新增资产 EBITDA，测算）", "per_mw": "≈9,655 万/MW（78.48 MW 合计；A-7 9,527 / A-8 9,783，测算）", "cap_rate": "7.36% / 7.43%（2027E）", "discount": "7.75%", "distribution": "5.78%（2026/4-12 年化）/ 5.39%（2027E）"},
     {"deal": "万国首发 · 昆山花桥", "valuation": "19.33 亿（2025-03-31）", "raise": "24 亿（实际）", "raise_to_val": "≈1.24x（测算）", "ev_ebitda": "≈13.64x（2026E，测算）", "per_mw": "≈6,655 万/MW（29.04 MW，测算）", "cap_rate": "—", "discount": "7.75%", "distribution": "6.05%/6.20%（招募书拟募口径）；实际募集口径约 5.1%/5.2%（测算）"},
     {"deal": "万国扩募 · 廊坊曙成", "valuation": "待披露", "raise": "48.4 亿（拟）", "raise_to_val": "—", "ev_ebitda": "待披露", "per_mw": "待披露", "cap_rate": "—", "discount": "—", "distribution": "待披露"}
   ],
