@@ -1,0 +1,234 @@
+{
+ "fetched_at": "2026-12-25",
+ "window": [
+  "2026-12-17",
+  "2026-12-25"
+ ],
+ "errors": [],
+ "sse_projects": [
+  {
+   "bond_num": "32365b0415324627910f547a25dfcb6c",
+   "name": "南方万国数据中心封闭式基础设施证券投资基金",
+   "originator": "万国数据控股有限公司",
+   "plan": "南方资本-万国数据中心2期资产支持专项计划",
+   "manager": "南方基金管理股份有限公司",
+   "status": "已申报",
+   "status_raw": "0",
+   "publish_date": "2026-12-23",
+   "accept_date": "-",
+   "plan_amount_yi": "10",
+   "reits_type": "扩募",
+   "detail_url": "https://www.sse.com.cn/reits/info/index_detail.shtml?audit_id=32365b0415324627910f547a25dfcb6c"
+  },
+  {
+   "bond_num": "a8de32e372144dbf96afee47f278bb2f",
+   "name": "南方万国数据中心封闭式基础设施证券投资基金",
+   "originator": "万国数据控股有限公司",
+   "plan": "南方资本-万国数据中心1期基础设施资产支持专项计划",
+   "manager": "南方基金管理股份有限公司",
+   "status": "注册生效",
+   "status_raw": "12",
+   "publish_date": "2025-06-18",
+   "accept_date": "2025-03-26",
+   "plan_amount_yi": "8",
+   "reits_type": "首发",
+   "detail_url": "https://www.sse.com.cn/reits/info/index_detail.shtml?audit_id=a8de32e372144dbf96afee47f278bb2f"
+  }
+ ],
+ "sse_bulletins": [
+  {
+   "date": "2026-12-24",
+   "code": "508060",
+   "abbr": "南方万国数据中心REIT",
+   "title": "南方基金管理股份有限公司关于提交南方万国数据中心封闭式基础设施证券投资基金产品变更暨扩募份额上市申请的公告",
+   "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-12-24/508060_20261224_9Z56.pdf"
+  }
+ ],
+ "szse_projects": [
+  {
+   "prjid": 5000047,
+   "name": "南方润泽科技数据中心封闭式基础设施证券投资基金",
+   "originator": "润泽科技发展有限公司",
+   "status": "注册生效",
+   "update_date": "2025-06-18",
+   "accept_date": "2025-03-21",
+   "type": "首发",
+   "asset_type": "数据中心",
+   "plan_amount_yi": "10",
+   "plan": "南方资本-润泽科技数据中心1期基础设施资产支持专项计划"
+  },
+  {
+   "prjid": 5000076,
+   "name": "南方润泽科技数据中心封闭式基础设施证券投资基金",
+   "originator": "润泽科技发展有限公司;润泽智算科技集团股份有限公司",
+   "status": "已问询",
+   "update_date": "2026-08-10",
+   "accept_date": "2026-07-16",
+   "type": "新购入项目",
+   "asset_type": "数据中心",
+   "plan_amount_yi": "",
+   "plan": "南方资本-润泽科技数据中心2期基础设施资产支持专项计划"
+  }
+ ],
+ "szse_disc": [
+  {
+   "dfid": 456,
+   "date": "2026-10-29",
+   "fund": "华夏世纪金源封闭式商业不动产证券投资基金",
+   "title": "关于华夏世纪金源封闭式商业不动产证券投资基金上市和中信证券-世纪金源商业不动产1号资产支持专项计划挂牌申请文件的审核问询函.pdf",
+   "url": "https://reportdocs.static.szse.cn/UpFiles/reitsinfodisc/REITS_243ED5681C5C4E60AF765076ED823DA2.pdf"
+  },
+  {
+   "dfid": 435,
+   "date": "2026-09-24",
+   "fund": "华夏世纪金源封闭式商业不动产证券投资基金",
+   "title": "1-4 基金招募说明书草案.pdf",
+   "url": "https://reportdocs.static.szse.cn/UpFiles/reitsinfodisc/REITS_10BDB88FF5FC424581B5D2371A5E71D1.pdf"
+  },
+  {
+   "dfid": 433,
+   "date": "2026-09-24",
+   "fund": "华夏世纪金源封闭式商业不动产证券投资基金",
+   "title": "1-2 基金合同草案.pdf",
+   "url": "https://reportdocs.static.szse.cn/UpFiles/reitsinfodisc/REITS_F1F17469BA754D2DBE1B3EDE3EF28A2F.pdf"
+  },
+  {
+   "dfid": 434,
+   "date": "2026-09-24",
+   "fund": "华夏世纪金源封闭式商业不动产证券投资基金",
+   "title": "1-3 基金托管协议草案.pdf",
+   "url": "https://reportdocs.static.szse.cn/UpFiles/reitsinfodisc/REITS_B17C835C36894D2B83AED75B80D8407D.pdf"
+  },
+  {
+   "dfid": 436,
+   "date": "2026-09-24",
+   "fund": "华夏世纪金源封闭式商业不动产证券投资基金",
+   "title": "1-5 法律意见书.pdf",
+   "url": "https://reportdocs.static.szse.cn/UpFiles/reitsinfodisc/REITS_5C91B071DF5F47619C26D06BD1330940.pdf"
+  },
+  {
+   "dfid": 374,
+   "date": "2026-08-10",
+   "fund": "南方润泽科技数据中心封闭式基础设施证券投资基金",
+   "title": "关于南方润泽科技数据中心封闭式基础设施证券投资基金产品变更暨扩募份额上市和南方资本-润泽科技数据中心2期基础设施资产支持专项计划挂牌申请文件的审核问询函.pdf",
+   "url": "https://reportdocs.static.szse.cn/UpFiles/reitsinfodisc/REITS_14AD930A84DF4FE7A679E596AFABC3C2.pdf"
+  },
+  {
+   "dfid": 364,
+   "date": "2026-07-16",
+   "fund": "南方润泽科技数据中心封闭式基础设施证券投资基金",
+   "title": "1-4 南方润泽科技数据中心封闭式基础设施证券投资基金2026年度第一次扩募并新购入不动产项目招募说明书（草案）.pdf",
+   "url": "https://reportdocs.static.szse.cn/UpFiles/reitsinfodisc/REITS_DB609BD7A6A24841B4098E11F6D315EF.pdf"
+  },
+  {
+   "dfid": 365,
+   "date": "2026-07-16",
+   "fund": "南方润泽科技数据中心封闭式基础设施证券投资基金",
+   "title": "1-5 南方润泽科技数据中心封闭式基础设施证券基金基金合同（草案）.pdf",
+   "url": "https://reportdocs.static.szse.cn/UpFiles/reitsinfodisc/REITS_73D02891798240818DC3CC30B14F6D69.pdf"
+  },
+  {
+   "dfid": 366,
+   "date": "2026-07-16",
+   "fund": "南方润泽科技数据中心封闭式基础设施证券投资基金",
+   "title": "1-6 南方润泽科技数据中心封闭式基础设施证券基金托管协议（草案）.pdf",
+   "url": "https://reportdocs.static.szse.cn/UpFiles/reitsinfodisc/REITS_14421D089DC74ED3B08EC0CBF503B351.pdf"
+  },
+  {
+   "dfid": 367,
+   "date": "2026-07-16",
+   "fund": "南方润泽科技数据中心封闭式基础设施证券投资基金",
+   "title": "1-7 关于南方润泽科技数据中心封闭式基础设施证券投资基金变更注册的法律意见书.pdf",
+   "url": "https://reportdocs.static.szse.cn/UpFiles/reitsinfodisc/REITS_9F2E872A12904E24B434CB2C5EB8681D.pdf"
+  },
+  {
+   "dfid": 324,
+   "date": "2026-05-06",
+   "fund": "中金杭州安居保障性租赁住房封闭式基础设施证券投资基金",
+   "title": "1-5 浙江天册律师事务所关于申请募集注册中金杭州安居保障性租赁住房封闭式基础设施证券投资基金的法律意见书.pdf",
+   "url": "https://reportdocs.static.szse.cn/UpFiles/reitsinfodisc/REITS_0A5228BD29954CBD87219125FAAA4610.pdf"
+  },
+  {
+   "dfid": 234,
+   "date": "2025-06-17",
+   "fund": "南方润泽科技数据中心封闭式基础设施证券投资基金",
+   "title": "1-4 南方润泽科技数据中心封闭式基础设施证券投资基金-招募说明书（草案）（含附件）.pdf",
+   "url": "https://reportdocs.static.szse.cn/UpFiles/reitsinfodisc/REITS_70EA3CF8738546A89D4CAE348C06B149.pdf"
+  },
+  {
+   "dfid": 232,
+   "date": "2025-06-17",
+   "fund": "南方润泽科技数据中心封闭式基础设施证券投资基金",
+   "title": "1-2 南方润泽科技数据中心封闭式基础设施证券投资基金基金合同（草案）.pdf",
+   "url": "https://reportdocs.static.szse.cn/UpFiles/reitsinfodisc/REITS_1F740C2E68F34A1196C65195CC91F806.pdf"
+  },
+  {
+   "dfid": 233,
+   "date": "2025-06-17",
+   "fund": "南方润泽科技数据中心封闭式基础设施证券投资基金",
+   "title": "1-3 南方润泽科技数据中心封闭式基础设施证券投资基金托管协议（草案）.pdf",
+   "url": "https://reportdocs.static.szse.cn/UpFiles/reitsinfodisc/REITS_19FCDBD23D864C7BB1A197F22E81164A.pdf"
+  },
+  {
+   "dfid": 235,
+   "date": "2025-06-17",
+   "fund": "南方润泽科技数据中心封闭式基础设施证券投资基金",
+   "title": "1-5 关于申请募集注册南方润泽科技数据中心封闭式基础设施证券投资基金的法律意见书.pdf",
+   "url": "https://reportdocs.static.szse.cn/UpFiles/reitsinfodisc/REITS_65316CD19A4040BE82E32CA8D163F3FB.pdf"
+  },
+  {
+   "dfid": 231,
+   "date": "2025-06-03",
+   "fund": "南方润泽科技数据中心封闭式基础设施证券投资基金",
+   "title": "关于《关于南方润泽科技数据中心封闭式基础设施证券投资基金上市和南方资本-润泽科技数据中心1期基础设施资产支持专项计划挂牌条件确认申请文件的审核问询函》的回复.pdf",
+   "url": "https://reportdocs.static.szse.cn/UpFiles/reitsinfodisc/REITS_FE943B87C1AB40068A07257678AE0210.pdf"
+  },
+  {
+   "dfid": 225,
+   "date": "2025-04-11",
+   "fund": "南方润泽科技数据中心封闭式基础设施证券投资基金",
+   "title": "关于南方润泽科技数据中心封闭式基础设施证券投资基金上市和南方资本-润泽科技数据中心1期基础设施资产支持专项计划挂牌条件确认申请文件的审核问询函.pdf",
+   "url": "https://reportdocs.static.szse.cn/UpFiles/reitsinfodisc/REITS_7A7481DC8FA44ED7A2D9DF375A341003.pdf"
+  },
+  {
+   "dfid": 219,
+   "date": "2025-03-21",
+   "fund": "南方润泽科技数据中心封闭式基础设施证券投资基金",
+   "title": "1-4 南方润泽科技数据中心封闭式基础设施证券投资基金-招募说明书（草案）（含附件）.pdf",
+   "url": "https://reportdocs.static.szse.cn/UpFiles/reitsinfodisc/REITS_A94BD34F549A4598A2D253EC51501419.pdf"
+  },
+  {
+   "dfid": 217,
+   "date": "2025-03-21",
+   "fund": "南方润泽科技数据中心封闭式基础设施证券投资基金",
+   "title": "1-2 南方润泽科技数据中心封闭式基础设施证券投资基金-基金合同.pdf",
+   "url": "https://reportdocs.static.szse.cn/UpFiles/reitsinfodisc/REITS_986FFA14BD84432CA6823FC20D77EA38.pdf"
+  },
+  {
+   "dfid": 218,
+   "date": "2025-03-21",
+   "fund": "南方润泽科技数据中心封闭式基础设施证券投资基金",
+   "title": "1-3 南方润泽科技数据中心封闭式基础设施证券投资基金-托管协议.pdf",
+   "url": "https://reportdocs.static.szse.cn/UpFiles/reitsinfodisc/REITS_892AFF939EFA4793A4024FC0FAEC5491.pdf"
+  },
+  {
+   "dfid": 220,
+   "date": "2025-03-21",
+   "fund": "南方润泽科技数据中心封闭式基础设施证券投资基金",
+   "title": "1-5 关于申请募集注册南方润泽科技数据中心封闭式基础设施证券投资基金的法律意见书.pdf",
+   "url": "https://reportdocs.static.szse.cn/UpFiles/reitsinfodisc/REITS_BA98E0D01F3E49218A820528AA6B53A4.pdf"
+  }
+ ],
+ "sse_abs": [
+  {
+   "date": "2026-12-17",
+   "code": "273442",
+   "abbr": "中金26A",
+   "action": "债券上市",
+   "issue_value_yi": "36.52",
+   "note": "关键词候选，需人工确认是否为数据中心项目",
+   "url": "https://bond.sse.com.cn/disclosure/info/index.shtml?BONDCODE=273442"
+  }
+ ],
+ "ndrc": []
+}
