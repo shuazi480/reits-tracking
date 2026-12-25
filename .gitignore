@@ -1,3 +1,6 @@
 .DS_Store
 __pycache__/
 *.pyc
+# 明文数据与密码只留本地，公开仓库仅发布加密产物 data.enc
+data.json
+.encrypt_pass

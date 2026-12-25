@@ -113,6 +113,15 @@ ol.sources{padding-left:22px;font-size:13.5px}
 ol.sources li{margin-bottom:6px}
 footer{margin-top:28px;font-size:12px;color:var(--sub);border-top:1px solid var(--line);padding-top:14px}
 .err{background:rgba(248,113,113,.12);color:var(--rose);padding:12px;border-radius:8px;font-size:13px}
+/* password gate */
+#gate{position:fixed;inset:0;background:var(--bg);z-index:99;display:flex;align-items:center;justify-content:center;padding:20px}
+.gate-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px 24px;max-width:360px;width:100%;text-align:center}
+.gate-card h1{font-size:19px;margin-bottom:8px}
+.gate-card p{color:var(--sub);font-size:13px;margin-bottom:16px}
+#gate-pw{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:15px;outline:none}
+#gate-pw:focus{border-color:var(--accent)}
+#gate-btn{margin-top:12px;width:100%;padding:10px;border:none;border-radius:8px;background:var(--accent);color:#0a1020;font-size:15px;font-weight:600;cursor:pointer}
+#gate-err{color:var(--rose);font-size:13px;margin-top:10px;min-height:18px}
 @media (max-width:640px){
   h1{font-size:20px}
   .kpi .num{font-size:30px}
@@ -122,6 +131,15 @@ footer{margin-top:28px;font-size:12px;color:var(--sub);border-top:1px solid var(
 </style>
 </head>
 <body>
+<div id="gate" style="display:none">
+  <div class="gate-card">
+    <h1>数据中心 REITs 发行进展追踪</h1>
+    <p>本页面已加密，请输入访问密码后查看</p>
+    <input id="gate-pw" type="password" autocomplete="current-password" placeholder="访问密码">
+    <button id="gate-btn" type="button">解锁查看</button>
+    <div id="gate-err"></div>
+  </div>
+</div>
 <div class="wrap">
   <header>
     <div>
@@ -145,7 +163,7 @@ footer{margin-top:28px;font-size:12px;color:var(--sub);border-top:1px solid var(
   <footer id="footer"></footer>
 </div>
 <script>
-var PAGE_BUILD='5'; // 与 data.json meta.page_build 同步；不一致时自动刷新，防旧缓存页显示占位符
+var PAGE_BUILD='6'; // 与 data.json meta.page_build 同步；不一致时自动刷新，防旧缓存页显示占位符
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function link(url,label){return url?'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label||'原文')+'</a>':'';}
 function statusBadge(text,level){
@@ -375,12 +393,40 @@ function render(d){
   document.getElementById('app').innerHTML=html;
   document.getElementById('footer').innerHTML=esc(d.meta.methodology)+'<br>本页每周自动更新，数据以发改委、沪深交易所官方披露为准；新闻信息已标注来源并交叉核验。';
 }
-fetch('data.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(d){
-  var b=d.meta&&d.meta.page_build;
-  if(b&&b!==PAGE_BUILD&&location.search.indexOf('v='+b)===-1){location.replace(location.pathname+'?v='+encodeURIComponent(b));return;}
-  render(d);
+function b64ToBytes(b64){var bin=atob(b64);var out=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out;}
+function decryptData(pw,payload){
+  var enc=new TextEncoder();
+  return crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']).then(function(km){
+    return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64ToBytes(payload.salt),iterations:payload.iter||200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+  }).then(function(key){
+    return crypto.subtle.decrypt({name:'AES-GCM',iv:b64ToBytes(payload.iv)},key,b64ToBytes(payload.ct));
+  }).then(function(buf){return JSON.parse(new TextDecoder().decode(buf));});
+}
+function gateShow(msg){
+  document.getElementById('gate').style.display='flex';
+  document.getElementById('gate-err').textContent=msg||'';
+  var inp=document.getElementById('gate-pw');inp.value='';inp.focus();
+}
+function unlock(pw,payload){
+  decryptData(pw,payload).then(function(d){
+    try{sessionStorage.setItem('reits_pw',pw);}catch(e){}
+    document.getElementById('gate').style.display='none';
+    var b=d.meta&&d.meta.page_build;
+    if(b&&b!==PAGE_BUILD&&location.search.indexOf('v='+b)===-1){location.replace(location.pathname+'?v='+encodeURIComponent(b));return;}
+    render(d);
+  }).catch(function(){
+    try{sessionStorage.removeItem('reits_pw');}catch(e){}
+    gateShow('密码不正确，请重试');
+  });
+}
+fetch('data.enc?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(payload){
+  var go=function(){var pw=document.getElementById('gate-pw').value;if(pw)unlock(pw,payload);};
+  document.getElementById('gate-btn').addEventListener('click',go);
+  document.getElementById('gate-pw').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var saved=null;try{saved=sessionStorage.getItem('reits_pw');}catch(e){}
+  if(saved){unlock(saved,payload);}else{gateShow('');}
 }).catch(function(e){
-  document.getElementById('app').innerHTML='<div class="err">数据加载失败（'+esc(e.message)+'）。请刷新重试，或直接访问仓库查看 data.json。</div>';
+  document.getElementById('app').innerHTML='<div class="err">数据加载失败（'+esc(e.message)+'）。请刷新重试，或联系维护者获取访问密码。</div>';
 });
 </script>
 </body>
